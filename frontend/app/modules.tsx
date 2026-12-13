@@ -257,8 +257,6 @@ export function Modules({ page, base, risks, target, onTrack }: {
   const p = Number(settings.page ?? 0);
   const number = Number(data?.total ?? 0);
   return <>
-    {page === "overview" && <section className="hero"><div><h2>Inventory performance at a glance</h2>
-      <p>Track inventory health, sales inactivity and working capital across your stores.</p></div><div className="radar" aria-hidden="true"><div /><i /><i /><i /></div></section>}
     {page !== "overview" && <section className="panel toolbar">
       {!["scenarios"].includes(page) && <Field name={page === "recovery" ? "Find inventory to simulate" : "Find a product, store or risk"}>
         <input type="search" maxLength={150} value={String(settings.search ?? "")}

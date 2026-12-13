@@ -181,3 +181,106 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
 @media (hover: hover) {
   .shell:not(.reduced) .nav:hover { translate: 3px 0; }
 }
+
+/* Executive Overview warehouse */
+.warehouse-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
+  align-items: stretch;
+  min-height: clamp(345px, 34vw, 460px);
+  margin-bottom: 6px;
+  overflow: hidden;
+  border: 1px solid #2a4b5b;
+  border-radius: 18px;
+  background: radial-gradient(ellipse at 78% 59%, #194f60 0%, #0e283e 40%, #081524 75%);
+  color: #f4fcfc;
+  box-shadow: 0 16px 40px #05172932;
+}
+.warehouse-copy {
+  position: relative;
+  z-index: 1;
+  align-self: center;
+  padding: 34px 0 34px clamp(24px, 4.5vw, 64px);
+}
+.warehouse-copy h2 {
+  max-width: 15ch;
+  margin: 0;
+  font-size: clamp(35px, 4.5vw, 69px);
+  font-weight: 760;
+  line-height: .99;
+  letter-spacing: -.055em;
+  color: #f4fcfc;
+  text-wrap: balance;
+}
+.warehouse-copy p {
+  max-width: 35ch;
+  margin: 20px 0 23px;
+  color: #bed7e1;
+  line-height: 1.55;
+  font-size: clamp(14px, 1.2vw, 16px);
+}
+.warehouse-cta, .warehouse-motion {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 43px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+}
+.warehouse-copy .warehouse-cta {
+  padding: 9px 13px;
+  background: #aff4e6;
+  color: #0c2735;
+  font-weight: 700;
+}
+.warehouse-copy .warehouse-cta:hover { background: #d8fff5; }
+.warehouse-cta:focus-visible, .warehouse-motion:focus-visible {
+  outline: 2px solid #f3ffcb;
+  outline-offset: 4px;
+}
+.warehouse-scene { position: relative; min-width: 0; }
+.warehouse-scene canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask-image: radial-gradient(ellipse 68% 69% at 51% 55%, black 48%, transparent 100%);
+}
+.warehouse-motion {
+  position: absolute;
+  z-index: 1;
+  bottom: 14px;
+  right: 14px;
+  width: 43px;
+  border-color: #65888d;
+  background: #0a1c2be8;
+  color: #c8fdf1;
+}
+.warehouse-motion:hover { background: #234955; }
+.shell:not(.reduced) .warehouse-copy { animation: workspace-enter .5s var(--motion-ease) both; }
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) > .toolbar {
+  animation: workspace-enter .25s var(--motion-ease) both;
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .table-scroll tbody tr {
+  transition: background-color .17s ease;
+}
+@media (hover: hover) {
+  .shell:not(.reduced) .warehouse-cta:hover { translate: 0 -2px; }
+  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) .chart-card {
+    transition: border-color .22s var(--motion-ease), box-shadow .22s var(--motion-ease);
+  }
+  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) .chart-card:hover {
+    border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
+    box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 10%, transparent);
+  }
+}
+@media (max-width: 700px) {
+  .warehouse-hero { grid-template-columns: minmax(0, 1fr); background: radial-gradient(ellipse at 50% 75%, #194f60, #081524 72%); }
+  .warehouse-copy { padding: 25px 22px 0; }
+  .warehouse-copy h2 { max-width: 16ch; font-size: clamp(33px, 7vw, 48px); }
+  .warehouse-copy p { margin: 13px 0 15px; }
+  .warehouse-scene { height: clamp(210px, 63vw, 320px); }
+}
