@@ -358,3 +358,36 @@ def apply_premium_theme():
     :focus-visible { outline: 2px solid #5EEAD4 !important; outline-offset: 2px; }
     </style>
     """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <style>
+    @keyframes ds-orbit { to { transform: rotate(360deg); } }
+    @keyframes ds-sweep { 0% { transform: translateX(-110%); } 100% { transform: translateX(110%); } }
+    @keyframes ds-pulse { 50% { opacity: .35; box-shadow: 0 0 22px #5eead4; } }
+    @keyframes ds-reveal { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+    .ds-hero { position:relative; overflow:hidden; isolation:isolate; border:1px solid #5264a3; border-radius:24px; padding:32px; margin-bottom:18px; background:linear-gradient(115deg,#101a36,#24305d 55%,#124b53); min-height:180px; }
+    .ds-hero:before { content:""; position:absolute; z-index:-1; inset:0; background:linear-gradient(110deg,transparent 30%,#8cecff22 50%,transparent 70%); animation:ds-sweep 5s ease-in-out 2; }
+    .ds-hero h1 { margin:8px 0; font-size:clamp(1.8rem,4vw,3rem)!important; }
+    .ds-hero p { color:#d0dff8; max-width:65%; }
+    .ds-orbit { position:absolute; right:7%; top:18px; width:142px; height:142px; border-radius:50%; border:1px solid #5eead477; background:repeating-radial-gradient(circle,#5eead422 0 1px,transparent 2px 23px); }
+    .ds-orbit:after { content:""; position:absolute; inset:0; border-radius:50%; background:conic-gradient(from 0deg,transparent 0 280deg,#5eead477 360deg); animation:ds-orbit 4s linear 3; }
+    .ds-live { display:inline-block; width:9px; height:9px; background:#5eead4; border-radius:50%; margin-right:8px; animation:ds-pulse 1.5s ease-in-out 5; }
+    [data-testid="stMetric"] { animation:ds-reveal .85s cubic-bezier(.2,.8,.2,1) both; background:linear-gradient(145deg,#26375a,#111b2d)!important; border-radius:20px!important; }
+    [data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stMetric"] { animation-delay:.12s; }
+    [data-testid="stHorizontalBlock"] > div:nth-child(3) [data-testid="stMetric"] { animation-delay:.24s; }
+    [data-testid="stHorizontalBlock"] > div:nth-child(4) [data-testid="stMetric"] { animation-delay:.36s; }
+    [data-testid="stPlotlyChart"] { animation:ds-reveal .9s ease-out both; }
+    @media(max-width:700px){ .ds-orbit{display:none;} .ds-hero p{max-width:100%;} .ds-hero{padding:20px;} }
+    @media(prefers-reduced-motion:reduce){ *,*::before,*::after{animation:none!important;transition:none!important;} }
+    </style>
+    """, unsafe_allow_html=True)
+
+def show_command_center_banner():
+    st.markdown("""
+    <section class="ds-hero">
+      <div class="ds-orbit" aria-hidden="true"></div>
+      <div style="color:#99f6e4;font-size:12px;letter-spacing:2px;font-weight:700"><span class="ds-live"></span>DEADSTOCK DETECTIVE / 2.1</div>
+      <h1>Inventory Command Center</h1>
+      <p>Detect hidden exposure. Explore recovery strategies. Turn inventory intelligence into action.</p>
+    </section>
+    """, unsafe_allow_html=True)
