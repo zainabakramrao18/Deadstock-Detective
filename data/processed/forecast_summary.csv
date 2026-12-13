@@ -1,0 +1,2 @@
+total_records,forecast_demand,projected_remaining_stock,projected_excess_units,projected_excess_value,projected_shortage_units,potential_stockout_records,no_demand_records,excess_inventory_records,suggested_replenishment_units
+19596,4142.5,33670.3,32891.636666666665,1595907.6712653337,236.80000000000004,295,12706,19100,714

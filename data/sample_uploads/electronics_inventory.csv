@@ -1,0 +1,11 @@
+SKU,Item Name,Branch,Category,Current Stock,Purchase Price,Retail Price,Snapshot Date,Department,Vendor
+ELEC-001,Wireless Mouse,Branch-A,Accessories,120,15,30,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-001,Wireless Mouse,Branch-B,Accessories,3,15,30,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-002,Bluetooth Headphones,Branch-A,Audio,80,35,70,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-002,Bluetooth Headphones,Branch-B,Audio,5,35,70,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-003,USB Keyboard,Branch-A,Accessories,45,20,40,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-003,USB Keyboard,Branch-B,Accessories,20,20,40,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-004,Portable Speaker,Branch-A,Audio,60,45,90,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-004,Portable Speaker,Branch-B,Audio,8,45,90,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-005,HDMI Cable,Branch-A,Accessories,200,5,12,2026-01-01,Electronics,Demo Electronics Supplier
+ELEC-005,HDMI Cable,Branch-B,Accessories,15,5,12,2026-01-01,Electronics,Demo Electronics Supplier

@@ -1,0 +1,279 @@
+{
+    "best_model": "Random Forest",
+    "features": [
+        "stock_on_hand",
+        "unit_cost",
+        "selling_price",
+        "sales_30d",
+        "sales_60d",
+        "sales_90d",
+        "days_since_last_sale",
+        "sales_velocity",
+        "days_of_inventory",
+        "inventory_record_age_days",
+        "previous_30d_sales",
+        "margin_percent",
+        "demand_trend_percent"
+    ],
+    "training_records": 152308,
+    "validation_records": 31595,
+    "testing_records": 29392,
+    "validation_date": "2026-01-27 00:00:00",
+    "test_date": "2026-02-26 00:00:00",
+    "validation_results": {
+        "Majority Baseline": {
+            "accuracy": 0.7937331856306378,
+            "precision": 0.7937331856306378,
+            "recall": 1.0,
+            "f1_score": 0.8850069698092566,
+            "roc_auc": 0.5,
+            "balanced_accuracy": 0.5,
+            "average_precision": 0.7937331856306378,
+            "specificity": 0.0,
+            "false_positive_rate": 1.0,
+            "false_positives": 6517,
+            "confusion_matrix": [
+                [
+                    0,
+                    6517
+                ],
+                [
+                    0,
+                    25078
+                ]
+            ],
+            "training_seconds": 0.53
+        },
+        "Logistic Regression": {
+            "accuracy": 0.7992720367146701,
+            "precision": 0.8038401660612351,
+            "recall": 0.9882765770795119,
+            "f1_score": 0.8865676980862099,
+            "roc_auc": 0.6499313487629812,
+            "balanced_accuracy": 0.5301211027180588,
+            "average_precision": 0.861434273309834,
+            "specificity": 0.0719656283566058,
+            "false_positive_rate": 0.9280343716433942,
+            "false_positives": 6048,
+            "confusion_matrix": [
+                [
+                    469,
+                    6048
+                ],
+                [
+                    294,
+                    24784
+                ]
+            ],
+            "training_seconds": 0.93
+        },
+        "Random Forest": {
+            "accuracy": 0.8002215540433613,
+            "precision": 0.8052771993753254,
+            "recall": 0.9869606826700694,
+            "f1_score": 0.8869100942415882,
+            "roc_auc": 0.665854719862949,
+            "balanced_accuracy": 0.534296667865647,
+            "average_precision": 0.8751166695163561,
+            "specificity": 0.08163265306122448,
+            "false_positive_rate": 0.9183673469387755,
+            "false_positives": 5985,
+            "confusion_matrix": [
+                [
+                    532,
+                    5985
+                ],
+                [
+                    327,
+                    24751
+                ]
+            ],
+            "training_seconds": 12.28
+        },
+        "Gradient Boosting": {
+            "accuracy": 0.8012027219496756,
+            "precision": 0.8072308849007878,
+            "recall": 0.9846877741446687,
+            "f1_score": 0.8871723939715102,
+            "roc_auc": 0.6555492115482005,
+            "balanced_accuracy": 0.5399117864125216,
+            "average_precision": 0.8692798625062188,
+            "specificity": 0.0951357986803744,
+            "false_positive_rate": 0.9048642013196256,
+            "false_positives": 5897,
+            "confusion_matrix": [
+                [
+                    620,
+                    5897
+                ],
+                [
+                    384,
+                    24694
+                ]
+            ],
+            "training_seconds": 6.32
+        }
+    },
+    "test_metrics": {
+        "accuracy": 0.6019665215024497,
+        "precision": 0.7503354921524009,
+        "recall": 0.6341222879684418,
+        "f1_score": 0.6873513455731046,
+        "roc_auc": 0.6311915854723943,
+        "balanced_accuracy": 0.5822608805952832,
+        "average_precision": 0.7784121635976489,
+        "specificity": 0.5303994732221247,
+        "false_positive_rate": 0.46960052677787534,
+        "false_positives": 4279,
+        "confusion_matrix": [
+            [
+                4833,
+                4279
+            ],
+            [
+                7420,
+                12860
+            ]
+        ]
+    },
+    "baseline_test_metrics": {
+        "accuracy": 0.6899836690255852,
+        "precision": 0.6899836690255852,
+        "recall": 1.0,
+        "f1_score": 0.8165566113705911,
+        "roc_auc": 0.5,
+        "balanced_accuracy": 0.5,
+        "average_precision": 0.6899836690255852,
+        "specificity": 0.0,
+        "false_positive_rate": 1.0,
+        "false_positives": 9112,
+        "confusion_matrix": [
+            [
+                0,
+                9112
+            ],
+            [
+                0,
+                20280
+            ]
+        ]
+    },
+    "decision_threshold": 0.79,
+    "threshold_modes": {
+        "aggressive": 0.69,
+        "balanced": 0.79,
+        "conservative": 0.89
+    },
+    "threshold_objective": "balanced_accuracy",
+    "validation_optimized_metrics": {
+        "accuracy": 0.6053172970406709,
+        "precision": 0.862507188039103,
+        "recall": 0.5980939468857166,
+        "f1_score": 0.7063671470283508,
+        "roc_auc": 0.665854719862949,
+        "balanced_accuracy": 0.6156036713099751,
+        "average_precision": 0.8751166695163561,
+        "specificity": 0.6331133957342335,
+        "false_positive_rate": 0.36688660426576647,
+        "false_positives": 2391,
+        "confusion_matrix": [
+            [
+                4126,
+                2391
+            ],
+            [
+                10079,
+                14999
+            ]
+        ]
+    },
+    "default_test_metrics": {
+        "accuracy": 0.6992719107240065,
+        "precision": 0.6992303137951451,
+        "recall": 0.9899901380670612,
+        "f1_score": 0.8195864715367501,
+        "roc_auc": 0.6311915854723943,
+        "balanced_accuracy": 0.5211144720186052,
+        "average_precision": 0.7784121635976489,
+        "specificity": 0.05223880597014925,
+        "false_positive_rate": 0.9477611940298507,
+        "false_positives": 8636,
+        "confusion_matrix": [
+            [
+                476,
+                8636
+            ],
+            [
+                203,
+                20077
+            ]
+        ]
+    },
+    "feature_importance": [
+        {
+            "feature": "unit_cost",
+            "importance": 0.03033095388938467,
+            "std": 0.0014627422543624388
+        },
+        {
+            "feature": "inventory_record_age_days",
+            "importance": 0.02880886791511857,
+            "std": 0.004713022365901711
+        },
+        {
+            "feature": "margin_percent",
+            "importance": 0.010843333490609655,
+            "std": 0.00045960599469372477
+        },
+        {
+            "feature": "stock_on_hand",
+            "importance": 0.010076846320666669,
+            "std": 0.006312537533815092
+        },
+        {
+            "feature": "selling_price",
+            "importance": 0.009959762784184645,
+            "std": 0.0011593679026153415
+        },
+        {
+            "feature": "days_since_last_sale",
+            "importance": 0.008019012430615239,
+            "std": 0.002995705973665447
+        },
+        {
+            "feature": "sales_90d",
+            "importance": 0.0068546294306069955,
+            "std": 0.0015228388690573264
+        },
+        {
+            "feature": "sales_60d",
+            "importance": 0.00287627603915667,
+            "std": 0.00036874442281950543
+        },
+        {
+            "feature": "previous_30d_sales",
+            "importance": 0.0002798041115812759,
+            "std": 0.0003985353640838156
+        },
+        {
+            "feature": "sales_velocity",
+            "importance": -0.00015700754375547188,
+            "std": 0.0002835317700201914
+        },
+        {
+            "feature": "demand_trend_percent",
+            "importance": -0.00023578016416706907,
+            "std": 0.00045594629734661493
+        },
+        {
+            "feature": "days_of_inventory",
+            "importance": -0.00024996192432643244,
+            "std": 0.00015191955417874587
+        },
+        {
+            "feature": "sales_30d",
+            "importance": -0.0003909057681856787,
+            "std": 0.0002682163493612497
+        }
+    ]
+}

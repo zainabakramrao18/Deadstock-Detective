@@ -1,0 +1,7 @@
+original_stock,original_selling_price,unit_cost,discount_percent,discounted_price,assumed_sell_through,units_sold,remaining_units,original_capital,revenue,cost_of_goods_sold,gross_profit,capital_released,remaining_capital,break_even_discount,cash_recovery_percentage,below_cost
+16,130.0,55.9981,0,130.0,70,11,5,895.97,1430.0,615.98,814.02,615.98,279.99,56.92,159.6,False
+16,130.0,55.9981,10,117.0,70,11,5,895.97,1287.0,615.98,671.02,615.98,279.99,56.92,143.64,False
+16,130.0,55.9981,20,104.0,70,11,5,895.97,1144.0,615.98,528.02,615.98,279.99,56.92,127.68,False
+16,130.0,55.9981,30,91.0,70,11,5,895.97,1001.0,615.98,385.02,615.98,279.99,56.92,111.72,False
+16,130.0,55.9981,40,78.0,70,11,5,895.97,858.0,615.98,242.02,615.98,279.99,56.92,95.76,False
+16,130.0,55.9981,50,65.0,70,11,5,895.97,715.0,615.98,99.02,615.98,279.99,56.92,79.8,False

@@ -1,0 +1,319 @@
+
+import streamlit as st
+
+
+def apply_premium_theme():
+
+    st.markdown("""
+    <style>
+
+    /* ========================================
+       GLOBAL DESIGN SYSTEM
+    ======================================== */
+
+    :root {
+        --ds-background: #0B1120;
+        --ds-surface: #111B2D;
+        --ds-card: #162033;
+        --ds-border: #263449;
+        --ds-primary: #14B8A6;
+        --ds-text: #E2E8F0;
+        --ds-muted: #94A3B8;
+    }
+
+    .stApp {
+        background: #0B1120;
+    }
+
+    .block-container {
+        max-width: 1600px;
+        padding-top: 2rem;
+        padding-bottom: 3rem;
+    }
+
+    h1 {
+        font-size: 2.2rem !important;
+        font-weight: 750 !important;
+        letter-spacing: -1.2px;
+        color: #F8FAFC;
+    }
+
+    h2 {
+        font-weight: 650 !important;
+        letter-spacing: -0.5px;
+    }
+
+    h3 {
+        font-weight: 600 !important;
+    }
+
+    /* ========================================
+       SIDEBAR
+    ======================================== */
+
+    [data-testid="stSidebar"] {
+        background: linear-gradient(
+            180deg,
+            #111B2D 0%,
+            #0F172A 100%
+        );
+
+        border-right: 1px solid #263449;
+    }
+
+    [data-testid="stSidebar"] h1 {
+        font-size: 1.35rem !important;
+        letter-spacing: -0.5px;
+        color: #F8FAFC;
+    }
+
+    [data-testid="stSidebar"]
+    [role="radiogroup"] {
+        gap: 4px;
+    }
+
+    [data-testid="stSidebar"]
+    [role="radiogroup"] label {
+
+        padding: 8px 10px;
+        border-radius: 8px;
+        transition: background 0.15s ease;
+    }
+
+    [data-testid="stSidebar"]
+    [role="radiogroup"] label:hover {
+
+        background: #1E293B;
+    }
+
+    [data-testid="stSidebar"]
+    [role="radiogroup"]
+    label:has(input:checked) {
+
+        background: rgba(20, 184, 166, 0.13);
+        border-left: 3px solid #14B8A6;
+    }
+
+    /* ========================================
+       KPI CARDS
+    ======================================== */
+
+    [data-testid="stMetric"] {
+
+        background: linear-gradient(
+            145deg,
+            #172338,
+            #111B2D
+        ) !important;
+
+        border: 1px solid #263449 !important;
+        border-radius: 16px !important;
+
+        padding: 20px !important;
+
+        min-height: 115px;
+
+        box-shadow:
+            0 4px 16px rgba(0, 0, 0, 0.12);
+
+        transition:
+            border-color 0.2s ease,
+            transform 0.2s ease;
+    }
+
+    [data-testid="stMetric"]:hover {
+
+        border-color: #14B8A6 !important;
+        transform: translateY(-2px);
+    }
+
+    [data-testid="stMetricLabel"] {
+
+        color: #94A3B8 !important;
+        font-weight: 500;
+    }
+
+    [data-testid="stMetricValue"] {
+
+        font-size: clamp(
+            1.3rem,
+            2.1vw,
+            1.85rem
+        ) !important;
+
+        font-weight: 700;
+        letter-spacing: -0.7px;
+        color: #F8FAFC;
+    }
+
+    /* ========================================
+       BUTTONS
+    ======================================== */
+
+    .stButton > button,
+    .stDownloadButton > button {
+
+        border-radius: 10px;
+        font-weight: 600;
+        min-height: 42px;
+        transition: all 0.15s ease;
+    }
+
+    button[kind="primary"] {
+
+        background: #0D9488;
+        border: 1px solid #14B8A6;
+        color: #FFFFFF;
+    }
+
+    button[kind="primary"]:hover {
+
+        background: #0F766E;
+        border-color: #2DD4BF;
+    }
+
+    /* ========================================
+       TABS
+    ======================================== */
+
+    [data-baseweb="tab-list"] {
+
+        gap: 8px;
+        padding: 6px;
+        background: #111B2D;
+        border-radius: 12px;
+        border: 1px solid #263449;
+        flex-wrap: wrap;
+    }
+
+    [data-baseweb="tab"] {
+
+        border-radius: 8px;
+        padding: 10px 14px;
+        font-weight: 550;
+    }
+
+    [data-baseweb="tab"][aria-selected="true"] {
+
+        background: rgba(20, 184, 166, 0.12);
+        color: #5EEAD4;
+    }
+
+    /* ========================================
+       TABLES AND CHARTS
+    ======================================== */
+
+    [data-testid="stDataFrame"] {
+
+        border: 1px solid #263449;
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    [data-testid="stPlotlyChart"] {
+
+        background: #111B2D;
+        border: 1px solid #263449;
+        border-radius: 14px;
+        padding: 8px;
+    }
+
+    /* ========================================
+       FORMS AND INPUTS
+    ======================================== */
+
+    [data-testid="stForm"] {
+
+        background: #111B2D;
+        border: 1px solid #263449;
+        border-radius: 14px;
+        padding: 20px;
+    }
+
+    [data-baseweb="input"],
+    [data-baseweb="select"] {
+
+        border-radius: 9px;
+    }
+
+    [data-testid="stFileUploader"] {
+
+        border-radius: 12px;
+    }
+
+    [data-testid="stExpander"] {
+
+        border: 1px solid #263449;
+        border-radius: 12px;
+    }
+
+    /* ========================================
+       AI COPILOT
+    ======================================== */
+
+    [data-testid="stChatMessage"] {
+
+        background: #111B2D;
+        border: 1px solid #263449;
+        border-radius: 14px;
+        padding: 12px;
+        margin-bottom: 8px;
+    }
+
+    /* ========================================
+       GENERAL DETAILS
+    ======================================== */
+
+    hr {
+        border-color: #263449 !important;
+    }
+
+    [data-testid="stCaptionContainer"] {
+
+        color: #94A3B8;
+    }
+
+    [data-testid="stAlert"] {
+
+        border-radius: 10px;
+    }
+
+    ::-webkit-scrollbar {
+        width: 7px;
+        height: 7px;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 10px;
+    }
+
+    @media (max-width: 768px) {
+
+        .block-container {
+            padding-left: 1rem;
+            padding-right: 1rem;
+        }
+
+        h1 {
+            font-size: 1.65rem !important;
+        }
+
+        [data-testid="stMetric"] {
+            padding: 14px !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+        * {
+            transition: none !important;
+        }
+
+        [data-testid="stMetric"]:hover {
+            transform: none;
+        }
+    }
+
+    </style>
+    """, unsafe_allow_html=True)
