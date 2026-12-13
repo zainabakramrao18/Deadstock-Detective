@@ -1,6 +1,6 @@
 "use client";
 
-import { useContext, createContext, memo, useEffect, useRef } from "react";
+import { useContext, createContext, memo, useEffect, useRef, useState } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
 import type { EChartsOption } from "echarts";
 import { init, use, type ECharts } from "echarts/core";
@@ -19,12 +19,34 @@ export const riskColor: Record<string, string> = {
   "Healthy": palette[2], "Needs Review": palette[3], "Slow Moving": palette[4],
 };
 
+export function useRevealOnScreen<T extends HTMLElement>() {
+  const element = useRef<T>(null);
+  const [entered, setEntered] = useState(false);
+  const { reduced } = useContext(Appearance);
+  useEffect(() => {
+    if (reduced || entered || !element.current) return;
+    if (!("IntersectionObserver" in window)) {
+      setEntered(true);
+      return;
+    }
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      setEntered(true);
+      observer.disconnect();
+    }, { threshold: 0, rootMargin: "0px 0px -48px 0px" });
+    observer.observe(element.current);
+    return () => observer.disconnect();
+  }, [entered, reduced]);
+  return { element, entered: entered && !reduced };
+}
+
 export function Chart({ title, option, renderer = "canvas", height, labels }: {
   title: string; option: EChartsOption; renderer?: "canvas" | "svg"; height?: number;
   labels?: [string, string];
 }) {
   const element = useRef<HTMLDivElement>(null);
   const instance = useRef<ECharts>(null);
+  const reveal = useRevealOnScreen<HTMLElement>();
   const { dark, accent, reduced } = useContext(Appearance);
   useEffect(() => {
     if (!element.current) return;
@@ -44,9 +66,12 @@ export function Chart({ title, option, renderer = "canvas", height, labels }: {
       ...option,
     }, { notMerge: true });
   }, [option, renderer, dark, accent, reduced]);
-  return <section className="panel chart-card"><h2>{title}</h2>
+  return <section ref={reveal.element} className="panel chart-card"
+    data-chart-reveal={reveal.entered ? (labels ? "flow" : "plot") : undefined}><h2>{title}</h2>
     {labels && <div className="chart-columns" aria-hidden="true"><span>{labels[0]}</span><span>{labels[1]}</span></div>}
-    <div className="chart" style={height === undefined ? undefined : { height }} ref={element} role="img" aria-label={title} />
+    <div className="chart-stage">
+      <div className="chart" style={height === undefined ? undefined : { height }} ref={element} role="img" aria-label={title} />
+    </div>
   </section>;
 }
 

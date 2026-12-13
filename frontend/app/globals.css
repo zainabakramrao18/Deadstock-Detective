@@ -359,3 +359,65 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
     translate: 0 -2px;
   }
 }
+
+/* Result animations begin when the user can see them. */
+.chart-stage { position: relative; }
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) [data-chart-reveal="plot"] .chart {
+  animation: plot-reveal .48s var(--motion-ease) both;
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) [data-chart-reveal="flow"] .chart {
+  animation: route-reveal .74s var(--motion-ease) both;
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) [data-chart-reveal="flow"] .chart-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 14%;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 18%, transparent), transparent);
+  pointer-events: none;
+  animation: route-sweep .74s var(--motion-ease) both;
+}
+@keyframes plot-reveal {
+  from { opacity: .28; translate: 0 7px; scale: .985; }
+  to { opacity: 1; translate: 0 0; scale: 1; }
+}
+@keyframes route-reveal {
+  from { clip-path: inset(0 96% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+@keyframes route-sweep {
+  0% { left: 0; opacity: 0; }
+  18% { opacity: .8; }
+  100% { left: 86%; opacity: 0; }
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) [data-rows-reveal] tbody tr:nth-child(-n+7) {
+  animation: inventory-row-in .30s var(--motion-ease) var(--row-delay, 0ms) both;
+}
+[data-rows-reveal] tbody tr:nth-child(2) { --row-delay: 26ms; }
+[data-rows-reveal] tbody tr:nth-child(3) { --row-delay: 52ms; }
+[data-rows-reveal] tbody tr:nth-child(4) { --row-delay: 78ms; }
+[data-rows-reveal] tbody tr:nth-child(5) { --row-delay: 104ms; }
+[data-rows-reveal] tbody tr:nth-child(6) { --row-delay: 130ms; }
+[data-rows-reveal] tbody tr:nth-child(7) { --row-delay: 156ms; }
+@keyframes inventory-row-in {
+  from { opacity: .35; translate: 0 5px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.action-saved {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--ink);
+  background: color-mix(in srgb, #25ba9b 13%, var(--surface));
+}
+.action-saved svg { flex: none; }
+.shell:not(.reduced) .action-saved { animation: inventory-row-in .30s var(--motion-ease) both; }
+.shell:not(.reduced) .lane .action-arrived { animation: action-card-in .45s var(--motion-ease) both; }
+@keyframes action-card-in {
+  from { opacity: .45; translate: 0 8px; border-color: var(--accent); }
+  to { opacity: 1; translate: 0 0; }
+}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Download, FileSpreadsheet, FileText, Plus, Upload } from "lucide-react";
+import { Check, Download, FileSpreadsheet, FileText, Plus, Upload } from "lucide-react";
 import { download, label, request, save, show, useModule, type Query, type Row } from "./inventory";
 import { Pick, ResourceState, Table } from "./modules";
 import { Metrics } from "./visuals";
@@ -165,10 +165,11 @@ export function Tracker({ storage, signedIn, draft }: { storage: ReturnType<type
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   const [overdueOnly, setOverdueOnly] = useState(false);
+  const [saved, setSaved] = useState<{ id: string; title: string; status: string } | null>(null);
   const today = new Date().toISOString().slice(0, 10);
   const overdue = (data: Row) => Boolean(data.due_date && String(data.due_date) < today && !["Completed", "Rejected"].includes(String(data.status)));
   const open = (row?: Row) => {
-    setEditing(null); setError("");
+    setEditing(null); setError(""); setSaved(null);
     setForm({ title: row?.recommended_action ?? row?.suggested_action ?? "", product_id: row?.product_id ?? "",
       store_id: row?.store_id ?? "", status: "Pending", priority: "Medium", assigned_to: "", due_date: "", note: "",
       actual_units_sold: 0, actual_revenue: 0, actual_capital_released: 0 });
@@ -184,7 +185,12 @@ export function Tracker({ storage, signedIn, draft }: { storage: ReturnType<type
     event.preventDefault();
     if (!form || !String(form.title).trim()) return;
     setBusy(true); setError("");
-    try { await storage.write({ ...form, title: String(form.title).trim() }, editing ?? undefined); setForm(null); }
+    try {
+      const title = String(form.title).trim();
+      const id = await storage.write({ ...form, title }, editing ?? undefined);
+      setSaved({ id, title, status: String(form.status) });
+      setForm(null);
+    }
     catch (error) { setError((error as Error).message); }
     finally { setBusy(false); }
   }
@@ -192,12 +198,16 @@ export function Tracker({ storage, signedIn, draft }: { storage: ReturnType<type
     <section className="panel section-head"><p>{signedIn ? "Your actions are saved to your account for the active dataset." : "Guest actions stay in this tab for this session."}</p>
       <button className="primary" onClick={() => open()}><Plus size={16} />Create action</button></section>
     <ResourceState pending={storage.pending} error={storage.error} retry={storage.reload} />
+    {saved && <p className="action-saved" role="status">
+      <Check size={17} aria-hidden="true" /> Saved “{saved.title}” in {saved.status}.
+    </p>}
     <Metrics values={totals} />
     <label className="check"><input type="checkbox" checked={overdueOnly} onChange={event => setOverdueOnly(event.target.checked)} />Show overdue actions</label>
     <div className="kanban">{statuses.map(status => {
       const actions = storage.actions.filter(action => action.data.status === status && (!overdueOnly || overdue(action.data)));
       return <section className="panel lane" key={status}><h2>{status} <small>{actions.length}</small></h2>
-        {actions.map(action => <button key={action.id} onClick={() => { setEditing(action); setForm({ ...action.data, note: "" }); setError(""); }}>
+        {actions.map(action => <button key={action.id} className={action.id === saved?.id ? "action-arrived" : undefined}
+          onClick={() => { setEditing(action); setForm({ ...action.data, note: "" }); setError(""); setSaved(null); }}>
           <strong>{show(action.data.title)}</strong><span>{show(action.data.priority)} · {show(action.data.assigned_to) || "Unassigned"}</span>
           {action.data.due_date && <span>{overdue(action.data) ? "Overdue · " : ""}{show(action.data.due_date)}</span>}
         </button>)}

@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Download, ExternalLink } from "lucide-react";
 import { amount, download, label, show, useModule, type Page, type Payload, type Query, type Row } from "./inventory";
-import { Bar, Chart, Metrics, TransferRoutes, riskColor } from "./visuals";
+import { Bar, Chart, Metrics, TransferRoutes, riskColor, useRevealOnScreen } from "./visuals";
 
 const identifiers = ["product_id", "product_name", "store_id"];
 const standard: Partial<Record<Page, string[]>> = {
@@ -58,9 +58,11 @@ export function Table({ rows, columns, onSelect, sort, descending, onSort }: {
   rows: Row[]; columns?: string[]; onSelect?: (row: Row) => void; sort?: string;
   descending?: boolean; onSort?: (column: string) => void;
 }) {
+  const reveal = useRevealOnScreen<HTMLDivElement>();
   if (!rows.length) return <p className="empty">No matching records.</p>;
   const fields = columns ?? Object.keys(rows[0]);
-  return <div className="table-scroll" tabIndex={0} aria-label="Inventory table">
+  return <div ref={reveal.element} className="table-scroll" data-rows-reveal={reveal.entered || undefined}
+    tabIndex={0} aria-label="Inventory table">
     <table><thead><tr>{fields.map(column => <th key={column}
       aria-sort={sort === column ? (descending ? "descending" : "ascending") : undefined}>
       {onSort ? <button type="button" onClick={() => onSort(column)}>

@@ -73,6 +73,7 @@ export function useActions(dataset: string, user: User | null, ready: boolean) {
       ] };
       setGuest(current => ({ ...current, [scope]: [...(current[scope] ?? []).filter(item => item.id !== id), updated] }));
     }
+    return id;
   }
   return {
     actions: user ? (cache.scope === scope ? cache.actions : []) : (guest[scope] ?? []),
