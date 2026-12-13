@@ -287,8 +287,8 @@ dataset_id = scoped_dataset_id(dataset_id)
 # SIDEBAR
 # ==================================================
 
-st.sidebar.title("◈ DeadStock")
-st.sidebar.caption("Inventory scope and dataset settings")
+st.sidebar.title("◈ DeadStock Detective")
+st.sidebar.caption("INTELLIGENCE WORKSPACE · 5.0")
 
 if custom_mode:
 
@@ -362,11 +362,16 @@ with st.container(key="enterprise_header"):
 current_navigation = st.session_state.get("navigation", PAGES[0])
 st.session_state["nav_group"] = next(name for name, pages in PAGE_GROUPS.items() if current_navigation in pages)
 
-with st.container(key="top_navigation"):
-    st.segmented_control("Section", list(PAGE_GROUPS), key="nav_group",
-                         on_change=open_section, label_visibility="collapsed")
-    page = st.radio("Dashboard", options=PAGE_GROUPS[st.session_state["nav_group"] or "Overview"],
-                    key="navigation", horizontal=True, label_visibility="collapsed")
+with st.sidebar.container(key="side_navigation"):
+    icons = dict(zip(PAGES, ["▦","⌕","⚑","✦","↗","▥","⇄","✓","◈","◇","%","☷","▤","↑","▧"]))
+    for group, pages in PAGE_GROUPS.items():
+        st.caption(group.upper())
+        for destination in pages:
+            st.button(f"{icons[destination]}  {destination}", key="nav_"+destination,
+                      type="primary" if current_navigation == destination else "secondary",
+                      use_container_width=True,
+                      on_click=lambda p=destination: st.session_state.update(navigation=p))
+    page = current_navigation
 
 @st.dialog("Inventory Copilot", width="large")
 def open_copilot():
@@ -570,7 +575,22 @@ if page == "Executive Overview":
         )
     )
 
-    show_executive_brief(filtered, summary)
+    import plotly.graph_objects as go
+    health_score = max(0.0, min(100.0, 100.0 - float(summary["risk_percentage"])))
+    health_col, brief_col = st.columns([1, 2])
+    with health_col:
+        gauge = go.Figure(go.Indicator(mode="gauge+number", value=health_score,
+            number={"suffix": "%", "valueformat": ".1f"},
+            title={"text": "Capital health"},
+            gauge={"axis": {"range": [0, 100]}, "bar": {"color": "#16847B"},
+                   "steps": [{"range": [0, 40], "color": "#F4DCE2"},
+                             {"range": [40, 70], "color": "#F5E8CF"},
+                             {"range": [70, 100], "color": "#D9EEE9"}]}))
+        gauge.update_layout(height=290)
+        show_chart(gauge)
+        st.caption("100% minus flagged inventory cost share; not an ML probability.")
+    with brief_col:
+        show_executive_brief(filtered, summary)
 
     st.divider()
 
