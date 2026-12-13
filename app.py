@@ -128,6 +128,27 @@ def show_chart(fig):
     )
 
 
+def show_executive_brief(data, summary):
+    with st.container(key="executive_brief"):
+        st.subheader("✦ AI Executive Briefing")
+        st.caption("Automated, data-grounded intelligence • current filtered snapshot • rule-based summary")
+        exposure = float(summary["risk_percentage"])
+        st.write(f"**Financial exposure:** {exposure:.1f}% of inventory cost is flagged at risk. This is exposure, not a realized loss.")
+        stores = data.groupby("store_id")["capital_at_risk"].sum().sort_values(ascending=False)
+        if not stores.empty and stores.iloc[0] > 0:
+            st.write(f"**Priority location:** {stores.index[0]} has the highest flagged inventory cost ({money(stores.iloc[0])}). Review its highest-priority records first.")
+        transfers = data[data["suggested_transfer_units"] > 0]
+        st.write(f"**Redistribution:** {len(transfers):,} proposed product-store transfers covering {transfers['suggested_transfer_units'].sum():,.0f} units. Confirm demand and transport costs before approval.")
+        if "ml_inactivity_probability" in data:
+            count = int((data["ml_inactivity_probability"] >= 79).sum())
+            st.write(f"**Predictive watchlist:** {count:,} records exceed the model's 79% score threshold. Scores are not calibrated probabilities.")
+        st.markdown("**Recommended next steps**")
+        a,b,c = st.columns(3)
+        for col, label, target in [(a,"Investigate risk","Risk Detective"),(b,"Review transfers","Transfer Optimizer"),(c,"Simulate recovery","What-If Studio")]:
+            col.button(label, key="brief_"+target, use_container_width=True, on_click=lambda p=target: st.session_state.update(navigation=p))
+        st.caption("Monetary values use source-dataset units. Recommendations require human review.")
+
+
 def reset_filters():
 
     st.session_state["dataset_version"] += 1
@@ -314,6 +335,8 @@ with st.container(key="enterprise_header"):
         with st.popover("Appearance", use_container_width=True):
             st.toggle("Dark mode", key="dark_mode")
             st.selectbox("Accent color", list(ACCENTS), key="accent_palette")
+            st.selectbox("Bar thickness", ["Slim", "Balanced", "Wide"], index=1, key="bar_density")
+            st.toggle("Dashboard animations", value=True, key="motion_enabled")
     with account:
         if auth_configured() and st.user.is_logged_in:
             with st.popover("Account", use_container_width=True):
@@ -546,6 +569,8 @@ if page == "Executive Overview":
             ).sum()
         )
     )
+
+    show_executive_brief(filtered, summary)
 
     st.divider()
 
