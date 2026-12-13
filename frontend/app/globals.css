@@ -125,7 +125,8 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
     background-color .2s, border-color .2s, box-shadow .2s;
 }
 .shell button:active:not(:disabled) { scale: .97; }
-.nav { position: relative; }
+.nav { position: relative; justify-content: flex-start; }
+.nav > svg { flex: 0 0 17px; }
 .nav.active::before {
   content: ""; position: absolute; inset: 7px auto 7px 1px; width: 3px;
   border-radius: 3px; background: var(--accent);
@@ -178,9 +179,7 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
 }
 .reduced button:active:not(:disabled) { scale: none; }
 .nav:hover { transform: none; }
-@media (hover: hover) {
-  .shell:not(.reduced) .nav:hover { translate: 3px 0; }
-}
+.shell .nav:active:not(:disabled) { scale: none; }
 
 /* Executive Overview warehouse */
 .warehouse-track {
