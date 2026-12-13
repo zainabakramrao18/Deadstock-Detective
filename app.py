@@ -330,7 +330,7 @@ with st.container(key="enterprise_header"):
         st.markdown("**◈ DeadStock Detective**")
         st.caption("Inventory intelligence")
     with search:
-        query = st.text_input("Global search", placeholder="Search products, stores or dashboards", key="global_search", label_visibility="collapsed").strip()
+        query = st.text_input("Global search", placeholder="Search products, stores, risks or pages", key="global_search", label_visibility="collapsed").strip()
     with appearance:
         with st.popover("Appearance", use_container_width=True):
             st.toggle("Dark mode", key="dark_mode")
@@ -347,17 +347,32 @@ with st.container(key="enterprise_header"):
         else:
             with st.popover("Connect account", use_container_width=True):
                 st.info("Google sign-in requires the administrator to configure Streamlit authentication secrets.")
+    if not query:
+        with st.expander("Search suggestions"):
+            st.caption("Search across the active dataset, including records outside your sidebar filters.")
+            examples = ["Potential Dead Stock", "At Risk", "Demand Forecast", "Transfer"]
+            for column in ("product_id", "store_id"):
+                values = df[column].dropna()
+                if not values.empty:
+                    examples.append(str(values.iloc[0]))
+            cols = st.columns(3)
+            for i, example in enumerate(dict.fromkeys(examples)):
+                cols[i % 3].button(example, key=f"global_suggestion_{i}", use_container_width=True,
+                    on_click=lambda q=example: st.session_state.update(global_search=q))
     if query:
         matching_pages = [p for p in PAGES if query.casefold() in p.casefold()]
         for match in matching_pages:
             st.button(match, key="search_page_"+match, on_click=lambda p=match: st.session_state.update(navigation=p))
         mask = pd.Series(False, index=df.index)
-        for column in ("product_id", "product_name", "store_id"):
+        for column in ("product_id", "product_name", "store_id", "risk_category", "division", "category"):
             mask |= df[column].astype(str).str.contains(query, case=False, regex=False, na=False)
         matches = df.loc[mask, ["product_id", "product_name", "store_id", "risk_category"]]
         st.caption(f"{len(matches):,} matching inventory records in the active dataset")
         if not matches.empty:
+            st.caption("Showing up to 10 matching records. Search does not change dashboard filters.")
             show_table(matches.head(10))
+        elif not matching_pages:
+            st.info("No matches. Try a product name, store ID, risk category or dashboard name.")
 
 current_navigation = st.session_state.get("navigation", PAGES[0])
 st.session_state["nav_group"] = next(name for name, pages in PAGE_GROUPS.items() if current_navigation in pages)
