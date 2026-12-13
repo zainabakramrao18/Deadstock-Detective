@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 
 import pandas as pd
 import streamlit as st
@@ -10,10 +11,10 @@ from src.early_warning import (
 
 
 SEVERITY_COLORS = {
-    "Critical": "#EF4444",
-    "High": "#F97316",
-    "Medium": "#EAB308",
-    "Low": "#14B8A6"
+    "Critical": "#B94E59",
+    "High": "#C47735",
+    "Medium": "#C58A35",
+    "Low": "#16847B"
 }
 
 
@@ -208,7 +209,7 @@ def show_warning_dashboard(df):
                 title="Alert Severity Distribution"
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -228,14 +229,14 @@ def show_warning_dashboard(df):
                 y="Alert Type",
                 orientation="h",
                 title="Warning Categories",
-                color_discrete_sequence=["#14B8A6"]
+                color_discrete_sequence=["#16847B"]
             )
 
             fig.update_yaxes(
                 categoryorder="total ascending"
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -261,11 +262,11 @@ def show_warning_dashboard(df):
             x="store_id",
             y="alerts",
             color="alerts",
-            color_continuous_scale="Teal",
+            color_continuous_scale="Blues",
             title="Top 15 Stores by Alert Volume"
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
