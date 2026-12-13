@@ -137,7 +137,8 @@ def safe_excel_data(df):
 def generate_excel_report(
     df,
     tracked_actions=None,
-    model_metrics=None
+    model_metrics=None,
+    include_complete_inventory=True
 ):
 
     report = prepare_report_data(df)
@@ -225,11 +226,12 @@ def generate_excel_report(
             transfer_columns
         ],
 
-        "Complete Inventory": df,
-
         "Documentation": documentation
 
     }
+
+    if include_complete_inventory:
+        sheets["Complete Inventory"] = df
 
     if tracked_actions is not None:
 

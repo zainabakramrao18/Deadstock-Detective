@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "functions": {
+    "api/index.py": {
+      "includeFiles": "{backend,src,data,models}/**",
+      "maxDuration": 60
+    }
+  },
+  "rewrites": [{ "source": "/v1/:path*", "destination": "/api/index" }]
+}
