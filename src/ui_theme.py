@@ -317,3 +317,15 @@ def apply_premium_theme():
 
     </style>
     """, unsafe_allow_html=True)
+
+    st.markdown("""
+    <style>
+    @keyframes ds-enter { from { opacity: .5; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+    .stApp { background: radial-gradient(ellipse at 85% 0%, #182644 0%, transparent 45%), #0B1120; }
+    [data-testid="stMetric"], [data-testid="stPlotlyChart"] { animation: ds-enter .35s ease-out both; box-shadow: 0 8px 28px #0003; }
+    [data-testid="stMetric"] { border-top: 2px solid #2DD4BF !important; }
+    [data-testid="stMetricValue"] { font-variant-numeric: tabular-nums; }
+    [data-testid="stCaptionContainer"] p { color: #A8B8CF !important; }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    </style>
+    """, unsafe_allow_html=True)
