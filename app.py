@@ -20,7 +20,7 @@ from src.markdown_dashboard import show_markdown_dashboard
 from src.tracker_dashboard import show_tracker_dashboard
 from src.report_dashboard import show_report_dashboard
 from src.upload_dashboard import show_universal_upload
-from src.ui_theme import apply_premium_theme, show_command_center_banner
+from src.ui_theme import apply_premium_theme, show_command_center_banner, render_chart
 from src.scenario_dashboard import show_scenario_dashboard
 
 
@@ -34,7 +34,7 @@ MODEL_DIR = BASE_DIR / "models"
 
 st.set_page_config(
     page_title="DeadStock Detective",
-    page_icon="🔍",
+    page_icon="📦",
     layout="wide",
     initial_sidebar_state="expanded"
 )
@@ -42,10 +42,10 @@ st.set_page_config(
 apply_premium_theme()
 
 COLORS = {
-    "Healthy": "#22C55E",
-    "Slow Moving": "#EAB308",
-    "At Risk": "#F97316",
-    "Potential Dead Stock": "#EF4444",
+    "Healthy": "#16847B",
+    "Slow Moving": "#C58A35",
+    "At Risk": "#C47735",
+    "Potential Dead Stock": "#B94E59",
     "Needs Review": "#94A3B8"
 }
 
@@ -110,7 +110,7 @@ def show_chart(fig):
         margin=dict(l=24, r=24, t=60, b=32)
     )
 
-    st.plotly_chart(
+    render_chart(
         fig,
         use_container_width=True,
         theme=None
@@ -252,7 +252,7 @@ if st.session_state.pop(
 # SIDEBAR
 # ==================================================
 
-st.sidebar.title("🔍 DeadStock Detective")
+st.sidebar.title("◈ Inventory Filters")
 
 st.sidebar.caption(
     "AI-Powered Inventory Intelligence"
@@ -276,7 +276,7 @@ else:
         "Demo Dataset Active"
     )
 
-st.sidebar.caption("VERSION 2.1 • COMMAND CENTER")
+st.sidebar.caption("VERSION 3.0 • INTELLIGENCE")
 
 
 PAGES = [
@@ -303,8 +303,6 @@ PAGES = [
 
     "Markdown Optimizer",
 
-    "AI Copilot",
-
     "Action Tracker",
 
     "Report Center",
@@ -328,11 +326,12 @@ if (
     st.session_state["navigation"] = PAGES[0]
 
 
-page = st.sidebar.radio(
-    "WORKSPACE",
-    options=PAGES,
-    key="navigation"
-)
+with st.container(key="top_navigation"):
+    page = st.radio("Workspace navigation", options=PAGES, key="navigation", horizontal=True, label_visibility="collapsed")
+
+@st.dialog("Inventory Copilot", width="large")
+def open_copilot():
+    show_copilot_dashboard(filtered)
 
 
 # ==================================================
@@ -342,6 +341,7 @@ page = st.sidebar.radio(
 st.sidebar.divider()
 
 st.sidebar.subheader("Global filters")
+st.sidebar.caption("Choose divisions and stores to narrow the inventory used by analytics, charts and recommendations. Select all to see the full dataset. Transfers filter source stores; Action Tracker retains dataset-wide tasks.")
 
 version = st.session_state["dataset_version"]
 
@@ -430,6 +430,10 @@ if custom_mode:
 
         st.rerun()
 
+
+with st.container(key="floating_copilot"):
+    if st.button("💬", key="open_copilot", help="Open inventory assistant"):
+        open_copilot()
 
 if (
 
@@ -585,7 +589,7 @@ if page == "Executive Overview":
 
             title="Financial Exposure by Division",
 
-            color_discrete_sequence=["#14B8A6"],
+            color_discrete_sequence=["#315C9B"],
 
             labels={
 
@@ -627,7 +631,7 @@ if page == "Executive Overview":
 
         title="Top 10 Stores by Financial Exposure",
 
-        color_discrete_sequence=["#EF4444"],
+        color_discrete_sequence=["#B94E59"],
 
         labels={
 
@@ -696,15 +700,8 @@ elif page == "Risk Detective":
         "Search product name or product ID"
     )
 
-    categories = st.multiselect(
-
-        "Risk Classification",
-
-        list(COLORS.keys()),
-
-        default=list(COLORS.keys())
-
-    )
+    st.caption("Select risk classifications to include in your investigation.")
+    categories = st.pills("Risk Classification", list(COLORS.keys()), default=list(COLORS.keys()), selection_mode="multi", key="risk_classification_pills")
 
     minimum_risk = st.slider(
         "Minimum Risk Score",
@@ -874,7 +871,7 @@ elif page == "Risk Detective":
 
             y="Units Sold",
 
-            color_discrete_sequence=["#14B8A6"]
+            color_discrete_sequence=["#315C9B"]
 
         )
 
@@ -968,6 +965,12 @@ elif page == "Action Center":
         "practical business decisions."
     )
 
+    st.info("1. Review highest-priority records. 2. Validate the proposed discount or transfer. 3. Assign an approved action in Action Tracker.")
+    urgent = filtered[filtered["risk_category"].isin(["At Risk", "Potential Dead Stock"])]
+    a,b,c = st.columns(3)
+    a.metric("Priority records", f"{len(urgent):,}")
+    b.metric("Flagged inventory cost", money(urgent["capital_tied_up"].sum()))
+    c.metric("Transfer candidates", int((filtered["suggested_transfer_units"] > 0).sum()))
     actions = (
 
         filtered["recommended_action"]
@@ -992,7 +995,7 @@ elif page == "Action Center":
 
         title="Recommended Business Actions",
 
-        color_discrete_sequence=["#14B8A6"]
+        color_discrete_sequence=["#315C9B"]
 
     )
 
@@ -1358,6 +1361,13 @@ elif page == "Recovery Lab":
 
     show_chart(fig)
 
+    st.subheader("Profit sensitivity")
+    import plotly.graph_objects as go
+    levels = list(range(0, 101, 10))
+    z = [[simulate_recovery(float(product["stock_on_hand"]), float(product["unit_cost"]), float(product["selling_price"]), d, q)["gross_profit"] for d in levels] for q in levels]
+    heat = go.Figure(go.Heatmap(x=levels,y=levels,z=z,colorscale="RdBu",zmid=0))
+    heat.update_layout(title="Gross profit by discount and sell-through",xaxis_title="Discount (%)",yaxis_title="Assumed sell-through (%)")
+    show_chart(heat)
     st.subheader("Scenario Comparison")
 
     show_table(scenarios[[
@@ -1410,19 +1420,6 @@ elif page == "Markdown Optimizer":
 # ==================================================
 # PAGE 11: AI COPILOT
 # ==================================================
-
-elif page == "AI Copilot":
-
-    if custom_mode:
-
-        st.warning(
-            "The pretrained model has not been validated "
-            "on your uploaded dataset. Treat predictions "
-            "as exploratory."
-        )
-
-    show_copilot_dashboard(filtered)
-
 
 # ==================================================
 # PAGE 12: ACTION TRACKER
@@ -1565,7 +1562,7 @@ elif page == "Data & Reports":
 
         st.info(
             "If your files use different column names, "
-            "select Universal Upload from the sidebar. "
+            "select Universal Upload from the top navigation. "
             "The standard upload below requires the "
             "original dataset schema."
         )
