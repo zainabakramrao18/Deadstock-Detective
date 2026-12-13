@@ -121,6 +121,12 @@ input::placeholder, textarea::placeholder {color:var(--muted)!important;-webkit-
 [data-testid="stPlotlyChart"] .scatterlayer .js-line {animation:ds-reveal 1.2s ease both}
 [data-testid="stPlotlyChart"] .pielayer {animation:ds-reveal 1s ease both}
 [data-testid="stPlotlyChart"]:hover {box-shadow:0 6px 24px #00000012;transition:box-shadow .25s}
+ 
+.st-key-side_navigation button {display:flex!important;justify-content:flex-start!important;text-align:left!important;padding-left:12px!important}
+.st-key-side_navigation button > div {width:100%;justify-content:flex-start!important;text-align:left!important}
+.st-key-side_navigation button [data-testid="stMarkdownContainer"], .st-key-side_navigation button p {width:100%;text-align:left!important;margin-left:0!important}
+.st-key-side_navigation [data-testid="stCaptionContainer"] {text-align:left!important}
+
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.ds-brand{padding:20px}}
 """
