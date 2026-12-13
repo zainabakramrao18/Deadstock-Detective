@@ -2,8 +2,15 @@
 
 import { useContext, createContext, useEffect, useRef } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
-import * as echarts from "echarts";
+import type { EChartsOption } from "echarts";
+import { init, use, type ECharts } from "echarts/core";
+import { BarChart, GaugeChart, HeatmapChart, PieChart, SankeyChart, TreemapChart } from "echarts/charts";
+import { AriaComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
+import { CanvasRenderer } from "echarts/renderers";
 import { amount, label, type Row } from "./inventory";
+
+use([BarChart, GaugeChart, HeatmapChart, PieChart, SankeyChart, TreemapChart,
+  AriaComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent, CanvasRenderer]);
 
 export const Appearance = createContext({ accent: "#6355cf", dark: false, width: 24, reduced: false });
 const palette = ["#c75474", "#d98e39", "#139c87", "#7894ac", "#e4b453", "#7867e5"];
@@ -12,13 +19,13 @@ export const riskColor: Record<string, string> = {
   "Healthy": palette[2], "Needs Review": palette[3], "Slow Moving": palette[4],
 };
 
-export function Chart({ title, option }: { title: string; option: echarts.EChartsOption }) {
+export function Chart({ title, option }: { title: string; option: EChartsOption }) {
   const element = useRef<HTMLDivElement>(null);
-  const instance = useRef<echarts.ECharts>(null);
+  const instance = useRef<ECharts>(null);
   const { dark, accent, reduced } = useContext(Appearance);
   useEffect(() => {
     if (!element.current) return;
-    const chart = echarts.init(element.current);
+    const chart = init(element.current);
     instance.current = chart;
     const observer = new ResizeObserver(() => chart.resize());
     observer.observe(element.current);
@@ -46,7 +53,7 @@ export function Bar({ title, rows, name, fields, horizontal = true }: {
     axisLabel: { width: 118, overflow: "truncate" as const }, inverse: horizontal };
   const values = { type: "value" as const, splitLine: { lineStyle: { color: dark ? "#344457" : "#e7edf5" } } };
   return <Chart title={title} option={{
-    tooltip: { trigger: "axis" },
+    tooltip: { trigger: "axis", renderMode: "richText" },
     legend: fields.length > 1 ? { top: 0 } : undefined,
     grid: { containLabel: true, left: 8, right: 24, bottom: 8, top: 40 },
     xAxis: horizontal ? values : category, yAxis: horizontal ? category : values,
@@ -62,12 +69,11 @@ export function Bar({ title, rows, name, fields, horizontal = true }: {
 function Counter({ value, suffix }: { value: number; suffix: string }) {
   const { reduced } = useContext(Appearance);
   const text = useRef<HTMLSpanElement>(null);
-  const animation = useMotionValue(value);
+  const animation = useMotionValue(0);
   useEffect(() => {
     if (!text.current) return;
     const node = text.current;
-    if (reduced) { node.textContent = amount(value) + suffix; return; }
-    animation.set(0);
+    if (reduced) { animation.set(value); node.textContent = amount(value) + suffix; return; }
     const controls = animate(animation, value, {
       duration: .55, onUpdate: number => { node.textContent = amount(number) + suffix; },
     });

@@ -62,7 +62,8 @@ export function useActions(dataset: string, user: User | null, ready: boolean) {
         dataset, action_id: id, expected_revision: action?.revision ?? 0, attributes: data,
       });
       if (result.error) throw new Error(result.error.message);
-      const updated = result.data as Action;
+      const updated = (Array.isArray(result.data) ? result.data[0] : result.data) as Action | null;
+      if (!updated?.id) throw new Error("The action store did not return the saved record.");
       setCache(current => current.scope === scope
         ? { scope, actions: [...current.actions.filter(item => item.id !== id), updated] } : current);
     } else {
