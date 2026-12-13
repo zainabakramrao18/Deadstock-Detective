@@ -241,7 +241,7 @@ export default function Home() {
             {preference.dark ? <Sun size={18} /> : <Moon size={18} />}</button>
           <button className="account-button" onClick={() => toggle(user ? "account" : "login")}><LogIn size={16} />{user ? "Account" : "Connect Account"}</button>
         </header>
-        {panel === "settings" && <section className="panel toolbar settings"><h2>Appearance</h2>
+        {panel === "settings" && <section className="panel toolbar settings header-panel"><h2>Appearance</h2>
           <div className="button-row">{accents.map(([name, color]) => <button className="swatch" aria-label={name} aria-pressed={preference.accent === color}
             key={color} style={{ "--swatch": color } as CSSProperties} onClick={() => setPreference({ ...preference, accent: color })} />)}</div>
           <label className="field"><span>Chart bar thickness</span><input type="range" min="10" max="42" value={preference.width}
@@ -250,18 +250,18 @@ export default function Home() {
           <label className="check"><input type="checkbox" checked={preference.reduced}
             onChange={event => setPreference({ ...preference, reduced: event.target.checked })} />Reduce animations</label>
         </section>}
-        {panel === "alerts" && <section className="panel"><div className="section-head"><h2>Notifications</h2>
+        {panel === "alerts" && <section className="panel header-panel"><div className="section-head"><h2>Notifications</h2>
           <button onClick={() => navigate("warnings")}>Open Early Warning Center</button></div>
           {alerts.pending && <p role="status">Loading alerts…</p>}{alerts.error && <p role="alert">{alerts.error}</p>}
           <ul>{alerts.data?.rows?.map((row, index) => <li key={index}>
             <button onClick={() => navigate("warnings", row)}>{row.severity} · {row.alert_type} · {row.product_id}</button>
           </li>)}</ul>{alerts.data && !alerts.data.rows?.length && <p>No alerts in this selection.</p>}</section>}
-        {panel === "account" && <section className="panel section-head"><div><h2>Account</h2><p>{user?.email}</p></div>
+        {panel === "account" && <section className="panel section-head header-panel"><div><h2>Account</h2><p>{user?.email}</p></div>
           <button onClick={() => void logout()}>Log out</button></section>}
         {authError && <p className="panel" role="alert">{authError}</p>}
         {panel === "login" ? <Login dismiss={() => setPanel("")} /> : <>
           <div className="workspace-heading">
-            <div><p className="dataset"><span />{dataset.name}{options.data?.analysis_date && <> · {options.data.analysis_date}</>}</p><h1>{pages[page]}</h1></div>
+            <div><p className="dataset"><span />{dataset.name}{options.data?.analysis_date && <> · {options.data.analysis_date}</>}</p><h1 key={page} className="workspace-title">{pages[page]}</h1></div>
             {page !== "upload" && <div className="global-filters" aria-label="Workspace filters">
               <Pick name="Division" value={filters.division} options={options.data?.divisions ?? []} all="All divisions"
                 onChange={division => setFilters({ ...filters, division })} />
@@ -272,8 +272,8 @@ export default function Home() {
             </div>}
           </div>
           {options.error && <p className="methodology" role="alert">{options.error} <button onClick={options.retry}>Retry filters</button></p>}
-          <motion.div className="stack" key={page + "/" + (page === "upload" ? "source-files" : dataset.key) + "/" + targetKey} initial={reduced ? false : { opacity: 0, y: 7 }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: .19 }}>
+          <motion.div className="stack" key={page + "/" + (page === "upload" ? "source-files" : dataset.key) + "/" + targetKey} initial={reduced ? false : { opacity: .45 }}
+            animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : .24 }}>
             {page === "upload" ? <UploadWorkspace dataset={dataset.token} activate={(result, name) => void activate(result, name)} restore={clearDataset} />
               : page === "reports" ? <Reports base={base} actions={actionStore.actions} />
               : page === "tracker" ? <Tracker key={user?.id ?? "guest"} storage={actionStore} signedIn={Boolean(user)} draft={draft} />
@@ -283,7 +283,7 @@ export default function Home() {
         <footer>Monetary amounts use source-dataset units. {dataset.token ? "Custom inventory session" : "Historical demo dataset"}</footer>
       </main>
       <button className="chat" aria-label={chat ? "Hide inventory assistant" : "Open inventory assistant"} aria-expanded={chat}
-        onClick={() => setChat(!chat)}>{chat ? <X /> : <MessageCircle />}</button>
+        onClick={() => setChat(!chat)}><span className="chat-icon" key={String(chat)}>{chat ? <X /> : <MessageCircle />}</span></button>
       <Copilot key={dataset.key + "/" + (user?.id ?? "guest")} open={chat} onClose={() => setChat(false)} base={base} reduced={reduced} />
     </div>
   </Appearance.Provider>;

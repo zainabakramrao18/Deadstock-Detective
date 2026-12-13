@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Download, ExternalLink } from "lucide-react";
 import { amount, download, label, show, useModule, type Page, type Payload, type Query, type Row } from "./inventory";
-import { Bar, Chart, Metrics, riskColor } from "./visuals";
+import { Bar, Chart, Metrics, TransferRoutes, riskColor } from "./visuals";
 
 const identifiers = ["product_id", "product_name", "store_id"];
 const standard: Partial<Record<Page, string[]>> = {
@@ -198,18 +198,7 @@ function Visuals({ page, data }: { page: Page; data: Payload }) {
     }} />
     <section className="panel"><h2>Segment exposure</h2><Table rows={rows} /></section>
   </>;
-  if (page === "transfers" && rows.length) {
-    const sources = [...new Set(rows.map(row => String(row.store_id)))];
-    const destinations = [...new Set(rows.map(row => String(row.target_store)))];
-    return <Chart title="Highest-volume transfer routes" option={{
-      tooltip: {},
-      series: [{ type: "sankey", orient: "horizontal", nodeAlign: "left", layoutIterations: 0,
-        left: 15, right: "23%", nodeGap: 8, lineStyle: { color: "gradient", opacity: .42, curveness: .55 },
-        data: [...sources.map(name => ({ name: "From " + name })), ...destinations.map(name => ({ name: "To " + name }))],
-        links: rows.map(row => ({ source: "From " + row.store_id, target: "To " + row.target_store, value: Number(row.suggested_transfer_units) })),
-      }],
-    }} />;
-  }
+  if (page === "transfers" && rows.length) return <TransferRoutes rows={rows} />;
   if (page === "scenarios" && data.sensitivity && data.levels && data.summary) {
     const max = Math.max(...data.sensitivity.map(row => Math.abs(row[2])), 1);
     const total = data.starting_capital ?? 0;
@@ -269,7 +258,7 @@ export function Modules({ page, base, risks, target, onTrack }: {
   const number = Number(data?.total ?? 0);
   return <>
     {page === "overview" && <section className="hero"><div><h2>Inventory performance at a glance</h2>
-      <p>Track inventory health, sales inactivity and working capital across your stores.</p></div><div className="radar" aria-hidden="true" /></section>}
+      <p>Track inventory health, sales inactivity and working capital across your stores.</p></div><div className="radar" aria-hidden="true"><div /><i /><i /><i /></div></section>}
     {page !== "overview" && <section className="panel toolbar">
       {!["scenarios"].includes(page) && <Field name={page === "recovery" ? "Find inventory to simulate" : "Find a product, store or risk"}>
         <input type="search" maxLength={150} value={String(settings.search ?? "")}
