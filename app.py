@@ -20,7 +20,7 @@ from src.markdown_dashboard import show_markdown_dashboard
 from src.tracker_dashboard import show_tracker_dashboard
 from src.report_dashboard import show_report_dashboard
 from src.upload_dashboard import show_universal_upload
-from src.ui_theme import apply_premium_theme
+from src.ui_theme import apply_premium_theme, show_command_center_banner
 from src.scenario_dashboard import show_scenario_dashboard
 
 
@@ -276,6 +276,8 @@ else:
         "Demo Dataset Active"
     )
 
+st.sidebar.caption("VERSION 2.1 • COMMAND CENTER")
+
 
 PAGES = [
 
@@ -459,7 +461,8 @@ if (
 
 if page == "Executive Overview":
 
-    st.title("Executive Overview")
+    show_command_center_banner()
+    st.subheader("Executive Overview")
 
     st.caption(
         "Inventory visibility. Financial intelligence. "
