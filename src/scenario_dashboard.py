@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 import numpy as np
 import pandas as pd
 import plotly.graph_objects as go
@@ -40,7 +41,7 @@ def show_scenario_dashboard(df):
             rows.append({"Strategy":name,"Discount (%)":d,"Sell-through (%)":s,**simulate(d,s,expense)})
         comparison=pd.DataFrame(rows)
         fig=px.bar(comparison,x="Strategy",y=["Revenue","Contribution","Cost released"],barmode="group",title="Compare recovery strategies",template="deadstock")
-        st.plotly_chart(fig,use_container_width=True,theme=None)
+        render_chart(fig,use_container_width=True,theme=None)
         st.dataframe(comparison,hide_index=True,use_container_width=True)
         st.download_button("Download scenario comparison",comparison.to_csv(index=False),"scenario_comparison.csv","text/csv")
     with tab2:
@@ -48,9 +49,9 @@ def show_scenario_dashboard(df):
         z=[[simulate(d,s,expense)["Contribution"] for d in levels] for s in levels]
         fig=go.Figure(go.Heatmap(x=levels,y=levels,z=z,colorscale="RdBu",zmid=0,hovertemplate="Discount %{x}%<br>Sell-through %{y}%<br>Contribution %{z:,.2f}<extra></extra>"))
         fig.update_layout(template="deadstock",title="Contribution sensitivity",xaxis_title="Discount (%)",yaxis_title="Assumed sell-through (%)")
-        st.plotly_chart(fig,use_container_width=True,theme=None)
+        render_chart(fig,use_container_width=True,theme=None)
     with tab3:
-        fig=go.Figure(go.Waterfall(x=["Starting inventory cost","Cost released","Remaining capital"],measure=["absolute","relative","total"],y=[total,-result["Cost released"],0],decreasing=dict(marker=dict(color="#2DD4BF")),totals=dict(marker=dict(color="#818CF8"))))
+        fig=go.Figure(go.Waterfall(x=["Starting inventory cost","Cost released","Remaining capital"],measure=["absolute","relative","total"],y=[total,-result["Cost released"],0],decreasing=dict(marker=dict(color="#16847B")),totals=dict(marker=dict(color="#315C9B"))))
         fig.update_layout(template="deadstock",title="Inventory capital bridge")
-        st.plotly_chart(fig,use_container_width=True,theme=None)
+        render_chart(fig,use_container_width=True,theme=None)
     st.info("Sell-through and discounts are independent user assumptions. Contribution excludes taxes and fixed overhead. Cost released is not cash revenue. No inventory records are changed.")
