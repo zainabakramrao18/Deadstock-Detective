@@ -276,7 +276,7 @@ else:
         "Demo Dataset Active"
     )
 
-st.sidebar.caption("VERSION 3.0 • INTELLIGENCE")
+st.sidebar.caption("VERSION 3.1 • TOP NAVIGATION")
 
 
 PAGES = [
@@ -327,6 +327,7 @@ if (
 
 
 with st.container(key="top_navigation"):
+    st.caption("WORKSPACE · Select a dashboard")
     page = st.radio("Workspace navigation", options=PAGES, key="navigation", horizontal=True, label_visibility="collapsed")
 
 @st.dialog("Inventory Copilot", width="large")
