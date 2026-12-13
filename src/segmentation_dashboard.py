@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 
 import numpy as np
 import pandas as pd
@@ -131,13 +132,13 @@ def show_segmentation_dashboard(df):
                 title="ABC Product Classification",
                 color="Class",
                 color_discrete_map={
-                    "A": "#14B8A6",
+                    "A": "#16847B",
                     "B": "#3B82F6",
                     "C": "#64748B"
                 }
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -159,13 +160,13 @@ def show_segmentation_dashboard(df):
                 title="XYZ Demand Variability",
                 color="Class",
                 color_discrete_map={
-                    "X": "#14B8A6",
-                    "Y": "#F59E0B",
-                    "Z": "#EF4444"
+                    "X": "#16847B",
+                    "Y": "#C58A35",
+                    "Z": "#B94E59"
                 }
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -181,7 +182,7 @@ def show_segmentation_dashboard(df):
             }
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -197,7 +198,7 @@ def show_segmentation_dashboard(df):
             }
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -258,14 +259,14 @@ def show_segmentation_dashboard(df):
                 "C - Low Value"
             ],
             text_auto=".2s",
-            color_continuous_scale="Teal",
+            color_continuous_scale="Blues",
             aspect="auto",
             title=measure + " by Inventory Segment"
         )
 
         fig.update_layout(height=420)
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
