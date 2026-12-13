@@ -90,6 +90,20 @@ input::placeholder, textarea::placeholder {color:var(--muted)!important;-webkit-
 [data-testid="stMetric"] {transition:box-shadow .2s,transform .2s}
 [data-testid="stMetric"]:hover {transform:translateY(-2px);box-shadow:0 8px 24px #00000012}
 @keyframes ds-enter {from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes ds-scan {from{transform:translateX(-120%)}to{transform:translateX(120%)}}
+@keyframes ds-glow {50%{box-shadow:0 0 20px color-mix(in srgb,var(--primary) 25%,transparent)}}
+.ds-brand {position:relative;overflow:hidden;isolation:isolate}
+.ds-brand:after {content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#ffffff25 50%,transparent 65%);animation:ds-scan 2.8s ease-in-out 2}
+[data-testid="stPlotlyChart"] .barlayer .point path {animation:ds-enter .8s ease-out both}
+[data-testid="stPlotlyChart"] .pielayer .slice {animation:ds-enter .7s ease-out both}
+[data-testid="stPlotlyChart"] .scatterlayer {animation:ds-enter .9s ease-out both}
+[data-testid="stHorizontalBlock"] > div:nth-child(2) [data-testid="stMetric"] {animation-delay:.12s}
+[data-testid="stHorizontalBlock"] > div:nth-child(3) [data-testid="stMetric"] {animation-delay:.24s}
+[data-testid="stHorizontalBlock"] > div:nth-child(4) [data-testid="stMetric"] {animation-delay:.36s}
+.st-key-floating_copilot button {animation:ds-glow 1.8s ease-in-out 3}
+.st-key-executive_brief {border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--surface);animation:ds-enter .8s ease both}
+.st-key-top_navigation button, [data-testid="stBaseButton-primary"] {transition:transform .18s,box-shadow .18s}
+.st-key-top_navigation button:hover, [data-testid="stBaseButton-primary"]:hover {transform:translateY(-2px)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.ds-brand{padding:20px}}
 """
@@ -105,6 +119,8 @@ def apply_premium_theme():
     colors = current_colors()
     variables = ":root{" + "".join(f"--{k}:{v};" for k, v in colors.items()) + "}"
     extra = DARK_CSS if mode == "dark" else ""
+    if not st.session_state.get("motion_enabled", True):
+        extra += "*,*::before,*::after{animation:none!important;transition:none!important;}"
     st.markdown(f"<style>{variables}{CSS}{extra}</style>", unsafe_allow_html=True)
 
 
@@ -117,6 +133,10 @@ def style_chart(fig):
     fig.update_layout(template=f"deadstock_{current_mode()}",
         paper_bgcolor=colors["surface"], plot_bgcolor=colors["surface"],
         colorway=[colors["primary"], *PALETTE[1:]], font=dict(color=colors["text"], size=13), title=dict(x=.02), margin=dict(l=24, r=24, t=64, b=64))
+    gap = {"Slim": .65, "Balanced": .42, "Wide": .20}.get(st.session_state.get("bar_density"), .42)
+    fig.update_layout(bargap=gap, bargroupgap=.15, hovermode="closest")
+    if hasattr(fig.layout, "barcornerradius"):
+        fig.update_layout(barcornerradius=6)
     for trace in fig.data:
         if trace.type in ("bar", "scatter", "histogram"):
             if isinstance(trace.marker.color, str) and trace.marker.color.lower() in ("#6d5de7", "#315c9b", "#5b4bdb"):
@@ -125,6 +145,13 @@ def style_chart(fig):
                 trace.line.color = colors["primary"]
         if trace.type == "bar":
             trace.marker.line.width = 0
+            semantic = {"#12a594", "#e09b2d", "#e8743b", "#d9486e", "#94a3b8", "#b94e59", "#c47735", "#c58a35", "#16847b"}
+            if len(fig.data) == 1 and (trace.marker.color is None or isinstance(trace.marker.color, str) and trace.marker.color.lower() not in semantic):
+                trace.marker.color = colors["primary"]
+            if trace.width is None:
+                axis_values = trace.y if trace.orientation == "h" else trace.x
+                if axis_values is not None and len(fig.data) == 1 and all(isinstance(v, str) for v in axis_values):
+                    trace.width = 1-gap
             if trace.orientation == "h":
                 fig.update_layout(height=max(360, min(850, 110 + 36 * len(trace.y))) if trace.y is not None else 400)
         elif trace.type == "pie":
