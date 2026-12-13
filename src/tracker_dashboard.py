@@ -3,6 +3,7 @@ from datetime import date, timedelta
 
 import pandas as pd
 import streamlit as st
+from src.ui_theme import render_chart
 import plotly.express as px
 
 from src.action_tracker import (
@@ -161,7 +162,7 @@ def show_tracker_dashboard(
                     title="Action Status Distribution"
                 )
 
-                st.plotly_chart(
+                render_chart(
                     fig,
                     use_container_width=True
                 )
@@ -185,7 +186,7 @@ def show_tracker_dashboard(
                     ]
                 )
 
-                st.plotly_chart(
+                render_chart(
                     fig,
                     use_container_width=True
                 )
@@ -695,7 +696,7 @@ def show_tracker_dashboard(
                 title="Action Completion by Assignee"
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -738,7 +739,7 @@ def show_tracker_dashboard(
                     ]
                 )
 
-                st.plotly_chart(
+                render_chart(
                     fig,
                     use_container_width=True
                 )

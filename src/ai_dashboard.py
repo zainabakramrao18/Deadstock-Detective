@@ -198,7 +198,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             color_discrete_sequence=[
                 "#64748B",
                 "#3B82F6",
-                "#16847B",
+                "#12A594",
                 "#A855F7"
             ]
         )
@@ -297,7 +297,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             title="Performance Comparison",
             color_discrete_sequence=[
                 "#64748B",
-                "#16847B"
+                "#12A594"
             ]
         )
 
@@ -417,7 +417,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             fig.add_vline(
                 x=threshold,
                 line_dash="dash",
-                line_color="#16847B",
+                line_color="#12A594",
                 annotation_text="Selected Threshold"
             )
 
@@ -474,7 +474,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
                 x="recall",
                 y="precision",
                 title="Validation Precision-Recall Curve",
-                color_discrete_sequence=["#16847B"]
+                color_discrete_sequence=["#12A594"]
             )
 
             fig.update_xaxes(tickformat=".0%")
@@ -516,7 +516,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
                 error_x="std",
                 orientation="h",
                 title="Global Permutation Feature Importance",
-                color_discrete_sequence=["#16847B"]
+                color_discrete_sequence=["#12A594"]
             )
 
             fig.update_layout(height=550)
@@ -762,13 +762,13 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             x="ml_inactivity_probability",
             nbins=30,
             title="Current Inventory Inactivity Scores",
-            color_discrete_sequence=["#16847B"]
+            color_discrete_sequence=["#12A594"]
         )
 
         fig.add_vline(
             x=cutoff,
             line_dash="dash",
-            line_color="#B94E59",
+            line_color="#D9486E",
             annotation_text="Selected Threshold"
         )
 

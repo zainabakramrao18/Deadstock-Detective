@@ -181,7 +181,7 @@ def show_transfer_dashboard(df):
     ty = {v:i/max(1,len(targets)-1) for i,v in enumerate(targets)}
     for row in routes.itertuples(index=False):
         fig.add_trace(go.Scatter(x=[0,1],y=[sy[row.store_id],ty[row.target_store]],mode="lines",line=dict(color="rgba(49,92,155,.45)",width=1.5),hovertemplate=f"{row.store_id} → {row.target_store}: {row.suggested_transfer_units} units<extra></extra>",showlegend=False))
-    for x, nodes, positions, color, pos in [(0,sources,sy,"#315C9B","middle left"),(1,targets,ty,"#16847B","middle right")]:
+    for x, nodes, positions, color, pos in [(0,sources,sy,"#6D5DE7","middle left"),(1,targets,ty,"#12A594","middle right")]:
         fig.add_trace(go.Scatter(x=[x]*len(nodes),y=[positions[v] for v in nodes],text=nodes,mode="markers+text",textposition=pos,marker=dict(size=9,color=color),showlegend=False))
     fig.update_layout(height=max(340,min(850,80+30*max(len(sources),len(targets)))),xaxis=dict(range=[-.35,1.35],tickvals=[0,1],ticktext=["Source","Destination"],showgrid=False,zeroline=False),yaxis=dict(visible=False,range=[-.08,1.08]))
     render_chart(fig,use_container_width=True)
@@ -213,7 +213,7 @@ def show_transfer_dashboard(df):
             y="store_id",
             orientation="h",
             title="Top Source Stores",
-            color_discrete_sequence=["#C47735"],
+            color_discrete_sequence=["#E8743B"],
             labels={
                 "suggested_transfer_units":
                     "Outgoing Units",
@@ -250,7 +250,7 @@ def show_transfer_dashboard(df):
             y="target_store",
             orientation="h",
             title="Top Destination Stores",
-            color_discrete_sequence=["#16847B"],
+            color_discrete_sequence=["#12A594"],
             labels={
                 "suggested_transfer_units":
                     "Incoming Units",
@@ -364,7 +364,7 @@ def show_transfer_dashboard(df):
         title="Individual Transfer Impact",
         color_discrete_map={
             "Before": "#64748B",
-            "After": "#16847B"
+            "After": "#12A594"
         }
     )
 

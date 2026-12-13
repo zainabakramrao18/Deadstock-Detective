@@ -124,11 +124,11 @@ def show_copilot_dashboard(df):
             api_key = st.text_input(
                 "Gemini API Key",
                 type="password",
-                value=os.getenv(
-                    "GEMINI_API_KEY", ""
-                ),
                 key="copilot_api_key"
             )
+
+            # A key set on the server is used without being shown to visitors.
+            api_key = api_key or os.getenv("GEMINI_API_KEY", "")
 
             model_name = st.text_input(
                 "Gemini Model",

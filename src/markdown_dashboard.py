@@ -3,6 +3,7 @@ import hashlib
 
 import pandas as pd
 import streamlit as st
+from src.ui_theme import render_chart
 import plotly.express as px
 import plotly.graph_objects as go
 
@@ -323,7 +324,7 @@ causal estimates of customer behavior.
             color_discrete_sequence=["#14B8A6"]
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -371,7 +372,7 @@ causal estimates of customer behavior.
             title="Baseline vs Optimized Strategy"
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -400,7 +401,7 @@ causal estimates of customer behavior.
             ]
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -530,7 +531,7 @@ causal estimates of customer behavior.
                 line_color="#14B8A6"
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -544,7 +545,7 @@ causal estimates of customer behavior.
                 color_discrete_sequence=["#14B8A6"]
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )
@@ -618,7 +619,7 @@ causal estimates of customer behavior.
                 categoryorder="total ascending"
             )
 
-            st.plotly_chart(
+            render_chart(
                 fig,
                 use_container_width=True
             )

@@ -291,7 +291,7 @@ def detect_columns(
 
     if dataset_type == "sales":
 
-        required = SALES_COLUMNS
+        required = SALES_COLUMNS + ["Sales Amount", "Cogs"]
         aliases = SALES_ALIASES
 
     elif dataset_type == "inventory":
@@ -1085,14 +1085,12 @@ def standardize_sales(
 
     for column in metadata:
 
+        # Optional columns may be absent from the inventory file.
         matched = pd.Series(
-
-            lookup[column]
-            .reindex(sales_keys)
-            .to_numpy(),
-
-            index=data.index
-
+            lookup[column].reindex(sales_keys).to_numpy()
+            if column in lookup.columns else None,
+            index=data.index,
+            dtype="object"
         )
 
         if column == "Product Description":

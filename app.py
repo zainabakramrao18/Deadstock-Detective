@@ -22,6 +22,7 @@ from src.report_dashboard import show_report_dashboard
 from src.upload_dashboard import show_universal_upload
 from src.ui_theme import apply_premium_theme, show_command_center_banner, render_chart
 from src.scenario_dashboard import show_scenario_dashboard
+from src.auth import require_login, show_account, scoped_dataset_id
 
 
 # ==================================================
@@ -36,18 +37,28 @@ st.set_page_config(
     page_title="DeadStock Detective",
     page_icon="📦",
     layout="wide",
-    initial_sidebar_state="expanded"
+    initial_sidebar_state="auto"
 )
 
 apply_premium_theme()
+require_login()
 
 COLORS = {
-    "Healthy": "#16847B",
-    "Slow Moving": "#C58A35",
-    "At Risk": "#C47735",
-    "Potential Dead Stock": "#B94E59",
+    "Healthy": "#12A594",
+    "Slow Moving": "#E09B2D",
+    "At Risk": "#E8743B",
+    "Potential Dead Stock": "#D9486E",
     "Needs Review": "#94A3B8"
 }
+
+
+PAGE_GROUPS = {
+    "Overview": ["Executive Overview", "Risk Detective", "Early Warning Center"],
+    "Predict": ["AI Predictions", "Demand Forecast", "Inventory Segmentation"],
+    "Recover": ["Transfer Optimizer", "Action Center", "Recovery Lab", "What-If Studio", "Markdown Optimizer"],
+    "Manage": ["Action Tracker", "Report Center", "Universal Upload", "Data & Reports"],
+}
+PAGES = [page for pages in PAGE_GROUPS.values() for page in pages]
 
 
 # ==================================================
@@ -97,7 +108,7 @@ def download_report(data, filename, key):
 def show_table(data):
 
     st.dataframe(
-        data,
+        data.rename(columns=lambda name: str(name).replace("_", " ").title()),
         hide_index=True,
         use_container_width=True
     )
@@ -248,15 +259,16 @@ if st.session_state.pop(
     )
 
 
+dataset_id = scoped_dataset_id(dataset_id)
+
+
 # ==================================================
 # SIDEBAR
 # ==================================================
 
-st.sidebar.title("◈ Inventory Filters")
-
-st.sidebar.caption(
-    "AI-Powered Inventory Intelligence"
-)
+st.sidebar.title("◈ DeadStock")
+st.sidebar.toggle("Dark mode", key="dark_mode")
+show_account()
 
 if custom_mode:
 
@@ -276,59 +288,27 @@ else:
         "Demo Dataset Active"
     )
 
-st.sidebar.caption("VERSION 3.1 • TOP NAVIGATION")
+current_navigation = st.session_state.get("navigation")
+
+if current_navigation not in PAGES:
+    current_navigation = st.session_state["navigation"] = PAGES[0]
 
 
-PAGES = [
-
-    "Executive Overview",
-
-    "Risk Detective",
-
-    "AI Predictions",
-
-    "Demand Forecast",
-
-    "Inventory Segmentation",
-
-    "Early Warning Center",
-
-    "Transfer Optimizer",
-
-    "Action Center",
-
-    "Recovery Lab",
-
-    "What-If Studio",
-
-    "Markdown Optimizer",
-
-    "Action Tracker",
-
-    "Report Center",
-
-    "Universal Upload",
-
-    "Data & Reports"
-
-]
+def open_section():
+    section = st.session_state["nav_group"]
+    if section:
+        st.session_state["navigation"] = PAGE_GROUPS[section][0]
 
 
-current_navigation = st.session_state.get(
-    "navigation"
+st.session_state["nav_group"] = next(
+    name for name, pages in PAGE_GROUPS.items() if current_navigation in pages
 )
 
-if (
-    not isinstance(current_navigation, str)
-    or current_navigation not in PAGES
-):
-
-    st.session_state["navigation"] = PAGES[0]
-
-
 with st.container(key="top_navigation"):
-    st.caption("WORKSPACE · Select a dashboard")
-    page = st.radio("Workspace navigation", options=PAGES, key="navigation", horizontal=True, label_visibility="collapsed")
+    st.segmented_control("Section", list(PAGE_GROUPS), key="nav_group",
+                         on_change=open_section, label_visibility="collapsed")
+    page = st.radio("Dashboard", options=PAGE_GROUPS[st.session_state["nav_group"] or "Overview"],
+                    key="navigation", horizontal=True, label_visibility="collapsed")
 
 @st.dialog("Inventory Copilot", width="large")
 def open_copilot():
@@ -341,8 +321,8 @@ def open_copilot():
 
 st.sidebar.divider()
 
-st.sidebar.subheader("Global filters")
-st.sidebar.caption("Choose divisions and stores to narrow the inventory used by analytics, charts and recommendations. Select all to see the full dataset. Transfers filter source stores; Action Tracker retains dataset-wide tasks.")
+st.sidebar.subheader("Filters")
+st.sidebar.caption("Leave a filter empty to include everything. Transfers filter source stores; Action Tracker shows all your tasks.")
 
 version = st.session_state["dataset_version"]
 
@@ -356,7 +336,7 @@ selected_divisions = st.sidebar.multiselect(
 
     divisions,
 
-    default=divisions,
+    placeholder="All divisions",
 
     key=f"division_filter_{version}"
 
@@ -372,7 +352,7 @@ selected_stores = st.sidebar.multiselect(
 
     stores,
 
-    default=stores,
+    placeholder="All stores",
 
     key=f"store_filter_{version}"
 
@@ -380,11 +360,11 @@ selected_stores = st.sidebar.multiselect(
 
 filtered = df[
 
-    df["division"].isin(selected_divisions)
+    df["division"].isin(selected_divisions or divisions)
 
     &
 
-    df["store_id"].isin(selected_stores)
+    df["store_id"].isin(selected_stores or stores)
 
 ].copy()
 
@@ -590,7 +570,7 @@ if page == "Executive Overview":
 
             title="Financial Exposure by Division",
 
-            color_discrete_sequence=["#315C9B"],
+            color_discrete_sequence=["#6D5DE7"],
 
             labels={
 
@@ -632,7 +612,7 @@ if page == "Executive Overview":
 
         title="Top 10 Stores by Financial Exposure",
 
-        color_discrete_sequence=["#B94E59"],
+        color_discrete_sequence=["#D9486E"],
 
         labels={
 
@@ -872,7 +852,7 @@ elif page == "Risk Detective":
 
             y="Units Sold",
 
-            color_discrete_sequence=["#315C9B"]
+            color_discrete_sequence=["#6D5DE7"]
 
         )
 
@@ -996,7 +976,7 @@ elif page == "Action Center":
 
         title="Recommended Business Actions",
 
-        color_discrete_sequence=["#315C9B"]
+        color_discrete_sequence=["#6D5DE7"]
 
     )
 

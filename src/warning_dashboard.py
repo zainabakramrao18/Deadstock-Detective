@@ -11,10 +11,10 @@ from src.early_warning import (
 
 
 SEVERITY_COLORS = {
-    "Critical": "#B94E59",
-    "High": "#C47735",
-    "Medium": "#C58A35",
-    "Low": "#16847B"
+    "Critical": "#D9486E",
+    "High": "#E8743B",
+    "Medium": "#E09B2D",
+    "Low": "#12A594"
 }
 
 
@@ -229,7 +229,7 @@ def show_warning_dashboard(df):
                 y="Alert Type",
                 orientation="h",
                 title="Warning Categories",
-                color_discrete_sequence=["#16847B"]
+                color_discrete_sequence=["#12A594"]
             )
 
             fig.update_yaxes(

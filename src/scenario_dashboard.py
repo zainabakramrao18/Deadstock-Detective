@@ -51,7 +51,7 @@ def show_scenario_dashboard(df):
         fig.update_layout(template="deadstock",title="Contribution sensitivity",xaxis_title="Discount (%)",yaxis_title="Assumed sell-through (%)")
         render_chart(fig,use_container_width=True,theme=None)
     with tab3:
-        fig=go.Figure(go.Waterfall(x=["Starting inventory cost","Cost released","Remaining capital"],measure=["absolute","relative","total"],y=[total,-result["Cost released"],0],decreasing=dict(marker=dict(color="#16847B")),totals=dict(marker=dict(color="#315C9B"))))
+        fig=go.Figure(go.Waterfall(x=["Starting inventory cost","Cost released","Remaining capital"],measure=["absolute","relative","total"],y=[total,-result["Cost released"],0],decreasing=dict(marker=dict(color="#12A594")),totals=dict(marker=dict(color="#6D5DE7"))))
         fig.update_layout(template="deadstock",title="Inventory capital bridge")
         render_chart(fig,use_container_width=True,theme=None)
     st.info("Sell-through and discounts are independent user assumptions. Contribution excludes taxes and fixed overhead. Cost released is not cash revenue. No inventory records are changed.")

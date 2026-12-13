@@ -222,7 +222,7 @@ def show_mapping_interface(
 
     if dataset_type == "sales":
 
-        required = list(SALES_COLUMNS)
+        required = list(SALES_COLUMNS) + ["Sales Amount", "Cogs"]
 
         essential = SALES_ESSENTIAL + [
             "Sales Amount",

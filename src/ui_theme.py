@@ -2,66 +2,119 @@ import streamlit as st
 import plotly.io as pio
 import plotly.graph_objects as go
 
-PALETTE = ["#315C9B","#16847B","#8574B5","#C58A35","#B94E59","#64748B"]
+# One place to change the colours of the whole app.
+THEMES = {
+    "light": dict(bg="#F7F6FB", surface="#FFFFFF", side="#EFEDF8", border="#E2DFF0",
+                  text="#1D1A33", muted="#5F5B78", primary="#5B4BDB", soft="#ECE9FD",
+                  grid="#ECEAF4"),
+    "dark": dict(bg="#12111A", surface="#1C1A28", side="#171522", border="#322F46",
+                 text="#EEECF8", muted="#A9A5C2", primary="#7C6CF0", soft="#2B2650",
+                 grid="#2D2A40"),
+}
+PALETTE = ["#6D5DE7", "#12A594", "#E5679A", "#E09B2D", "#3E9BD6", "#8A87A3"]
+
+
+def current_mode():
+    return "dark" if st.session_state.get("dark_mode") else "light"
+
+
+def _template(c):
+    axis = dict(automargin=True, gridcolor=c["grid"], zerolinecolor=c["border"])
+    return go.layout.Template(layout=go.Layout(
+        paper_bgcolor=c["surface"], plot_bgcolor=c["surface"], colorway=PALETTE,
+        font=dict(family="Inter, Arial, sans-serif", color=c["text"], size=13),
+        title=dict(x=.02, font=dict(size=16, color=c["text"])),
+        margin=dict(l=24, r=24, t=64, b=48), bargap=.32, xaxis=axis, yaxis=axis,
+        hoverlabel=dict(bgcolor=c["surface"], font_color=c["text"]),
+        legend=dict(orientation="h", y=-.22)))
+
+
+# Registered once per theme so two users in different modes never clash.
+for _name, _colors in THEMES.items():
+    pio.templates[f"deadstock_{_name}"] = _template(_colors)
+pio.templates["deadstock"] = _template(THEMES["light"])
+
+
+CSS = """
+.stApp, [data-testid="stHeader"] {background:var(--bg);color:var(--text)}
+[data-testid="stSidebar"] {background:var(--side);border-right:1px solid var(--border)}
+.block-container {max-width:1500px;padding-top:3.5rem;padding-bottom:5rem}
+:is(.stApp,[role="dialog"]) h1, :is(.stApp,[role="dialog"]) h2, :is(.stApp,[role="dialog"]) h3, :is(.stApp,[role="dialog"]) h4, :is(.stApp,[role="dialog"]) p, :is(.stApp,[role="dialog"]) li, :is(.stApp,[role="dialog"]) label,
+:is(.stApp,[role="dialog"]) summary, :is(.stApp,[role="dialog"]) [data-testid="stMetricValue"], :is(.stApp,[role="dialog"]) [data-testid="stHeader"] button,
+[role="dialog"] h2, [role="dialog"] p, [role="dialog"] label {color:var(--text)}
+:is(.stApp,[role="dialog"]) [data-testid="stCaptionContainer"] p {color:var(--muted)}
+[data-testid="stMetric"] {background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:14px;padding:16px;min-height:108px}
+[data-testid="stMetricValue"] {font-size:clamp(1.2rem,2vw,1.8rem);font-weight:700}
+[data-testid="stPlotlyChart"] {background:var(--surface);box-shadow:0 0 0 1px var(--border);border-radius:14px;overflow:hidden}
+[data-testid="stExpander"] details, [data-testid="stForm"] {border-color:var(--border);background:var(--surface);border-radius:12px}
+[data-testid="stDataFrame"] {border:1px solid var(--border);border-radius:12px;overflow:hidden}
+:is(.stApp,[role="dialog"]) [data-testid^="stBaseButton"]:not([data-testid="stBaseButton-primary"]):not([data-testid="stBaseButton-header"]),
+[data-testid="stFileUploaderDropzone"], [data-baseweb="select"] > div, [data-baseweb="input"],
+[data-baseweb="base-input"], [data-baseweb="textarea"], :is(.stApp,[role="dialog"]) input, :is(.stApp,[role="dialog"]) textarea,
+[data-testid="stChatInput"] > div, [role="dialog"] {background-color:var(--surface);color:var(--text);border-color:var(--border)}
+[data-baseweb="popover"] > div, [data-baseweb="menu"], [role="listbox"], [role="option"] {background:var(--surface);color:var(--text)}
+[data-testid="stBaseButton-primary"], [data-baseweb="tag"] {background:var(--primary);border-color:var(--primary)}
+:is(.stApp,[role="dialog"]) [data-testid="stBaseButton-primary"] p, [data-baseweb="tag"] span {color:#fff}
+[data-testid="stTabs"] [aria-selected="true"] p {color:var(--primary)}
+.st-key-top_navigation {background:var(--side);border:1px solid var(--border);padding:12px;border-radius:14px}
+.st-key-navigation [data-testid="stRadioGroup"] {gap:8px;flex-wrap:wrap}
+.st-key-navigation [data-testid="stRadioOption"] {background:var(--surface);border:1px solid var(--border);padding:8px 16px;border-radius:999px;margin:0}
+.st-key-navigation [data-testid="stRadioOption"] > div > div:first-child {display:none}
+.st-key-navigation [data-testid="stRadioOption"][data-selected="true"] {background:var(--primary);border-color:var(--primary)}
+:is(.stApp,[role="dialog"]) .st-key-navigation [data-testid="stRadioOption"][data-selected="true"] p {color:#fff}
+:is(.stApp,[role="dialog"]) button[data-variant="segmented_control"] {background:var(--surface);border-color:var(--border);color:var(--text)}
+:is(.stApp,[role="dialog"]) button[data-variant="segmented_control"][aria-checked="true"] {background:var(--soft);border-color:var(--primary)}
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [role="group"],
+[data-testid="stNumberInput"] [role="group"], [data-testid="stNumberInput"] button {background:var(--surface);color:var(--text);border-color:var(--border)}
+[data-testid="stSelectbox"] input, [data-testid="stMultiSelect"] input {background:transparent!important}
+[data-testid="stAlertContainer"] {background:var(--soft)}
+:is(.stApp,[role="dialog"]) [data-testid="stAlertContainer"] p {color:var(--text)}
+.st-key-floating_copilot {position:fixed;bottom:22px;right:24px;width:auto;z-index:999}
+.st-key-floating_copilot button {background:var(--primary)!important;border-radius:50%;width:58px;height:58px;font-size:24px}
+[data-testid="stExpander"] summary, [data-testid="stExpander"] summary:hover {background:var(--surface);color:var(--text)}
+input::placeholder, textarea::placeholder {color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;opacity:1}
+.ds-brand {background:linear-gradient(115deg,#2A1F6F,#5B4BDB 65%,#8D5BD6);border-radius:18px;padding:28px 32px;margin-bottom:8px}
+:is(.stApp,[role="dialog"]) .ds-brand h1, :is(.stApp,[role="dialog"]) .ds-brand p, :is(.stApp,[role="dialog"]) .ds-brand div {color:#fff}
+.ds-brand h1 {font-size:clamp(1.8rem,3.5vw,2.8rem);margin:0;padding:0}
+.ds-brand p {margin:8px 0 0}
+@media(max-width:700px){.ds-brand{padding:20px}}
+"""
+
+# Tables are drawn on a canvas that CSS colours cannot reach, so invert them.
+DARK_CSS = """
+[data-testid="stDataFrame"] canvas, [data-testid="stJson"] {filter:invert(.91) hue-rotate(180deg)}
+"""
+
+
 def apply_premium_theme():
-    pio.templates["deadstock"] = go.layout.Template(layout=go.Layout(
-        paper_bgcolor="#FFFFFF", plot_bgcolor="#FFFFFF", colorway=PALETTE,
-        font=dict(family="Arial, sans-serif",color="#26364C",size=13),
-        title=dict(x=.02,font=dict(size=17,color="#142740")),
-        margin=dict(l=24,r=24,t=65,b=48), bargap=.32,
-        xaxis=dict(automargin=True,gridcolor="#E8EDF4",zerolinecolor="#D1DCE8"),
-        yaxis=dict(automargin=True,gridcolor="#E8EDF4",zerolinecolor="#D1DCE8"),
-        hoverlabel=dict(bgcolor="#FFFFFF",font_color="#142740"),
-        legend=dict(orientation="h",y=-.22)))
-    pio.templates.default="deadstock"
-    st.markdown("""
-    <style>
-    .stApp {background:#F3F6FA;color:#142740}
-    .block-container {max-width:1500px;padding-top:3rem;padding-bottom:5rem}
-    [data-testid="stHeader"] {background:#F3F6FA}
-    [data-testid="stSidebar"] {background:#E8EEF6;border-right:1px solid #D4DFEC}
-    h1,h2,h3 {color:#142740!important;letter-spacing:-.5px}
-    [data-testid="stMetric"] {background:white;border:1px solid #DCE5EF;border-radius:14px;padding:18px;min-height:110px;box-shadow:0 4px 16px #1936570A;animation:ds-rise .65s ease both}
-    [data-testid="stMetricValue"] {font-size:clamp(1.2rem,2vw,1.85rem);font-weight:700;color:#142740}
-    [data-testid="stPlotlyChart"] {background:white;border:1px solid #DCE5EF;border-radius:14px;padding:12px;animation:ds-rise .75s ease both}
-    [data-testid="stAlert"] {border-radius:12px;animation:ds-rise .6s ease both}
-    [data-testid="stCaptionContainer"] p {color:#52647B!important}
-    [data-testid="stDataFrame"] {border:1px solid #DCE5EF;border-radius:12px;overflow:hidden}
-    [data-testid="stRadio"] [role="radiogroup"] {gap:8px;flex-wrap:wrap}
-    [data-testid="stRadio"] [role="radiogroup"] label {background:#fff;border:1px solid #DCE5EF;padding:8px 12px;border-radius:8px}
-    [data-testid="stRadio"] label:has(input:checked) {background:#DCE9F8;border-color:#315C9B}
-    .st-key-top_navigation {background:#E8EEF6;padding:12px;border-radius:14px}
-    .st-key-floating_copilot {position:fixed;bottom:22px;right:24px;width:auto;z-index:999}
-    .st-key-floating_copilot button {background:#173B66;color:white;border-radius:50%;width:58px;height:58px;box-shadow:0 5px 20px #173B6650;font-size:24px}
-    .ds-brand {background:linear-gradient(115deg,#142740,#244D7D);border-radius:18px;padding:32px;color:white;margin-bottom:12px;position:relative;overflow:hidden}
-    .ds-brand h1 {color:white!important;font-size:clamp(2rem,4vw,3.4rem)!important;margin:0}
-    .ds-brand p {color:#D9E8F8;font-size:1.25rem;margin:8px 0}
-    .ds-brand:after {content:"";position:absolute;right:24px;top:20px;width:100px;height:100px;border:1px solid #ffffff40;border-radius:50%;background:conic-gradient(transparent 0 280deg,#ffffff30 360deg);animation:ds-spin 4s linear 2}
-    @keyframes ds-spin {to{transform:rotate(360deg)}}
-    @keyframes ds-rise {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-    @media(max-width:700px){.ds-brand:after{display:none}.ds-brand{padding:20px}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-    </style>
-    """,unsafe_allow_html=True)
+    mode = current_mode()
+    colors = THEMES[mode]
+    variables = ":root{" + "".join(f"--{k}:{v};" for k, v in colors.items()) + "}"
+    extra = DARK_CSS if mode == "dark" else ""
+    st.markdown(f"<style>{variables}{CSS}{extra}</style>", unsafe_allow_html=True)
+
 
 def show_command_center_banner():
-    st.markdown('<section class="ds-brand"><div style="letter-spacing:2px;color:#C6DBF2;font-size:12px">INVENTORY INTELLIGENCE PLATFORM</div><h1>◈ DeadStock Detective</h1><p>AI-Powered Inventory Intelligence</p><div style="color:#D9E8F8">Detect risk · Protect working capital · Plan recovery</div></section>',unsafe_allow_html=True)
+    st.markdown('<section class="ds-brand"><h1>◈ DeadStock Detective</h1><p>Detect risk · Protect working capital · Plan recovery</p></section>', unsafe_allow_html=True)
+
 
 def style_chart(fig):
-    fig.update_layout(template="deadstock",paper_bgcolor="#FFFFFF",plot_bgcolor="#FFFFFF",
-        font=dict(color="#26364C",size=13),title=dict(x=.02),margin=dict(l=24,r=24,t=65,b=55))
+    colors = THEMES[current_mode()]
+    fig.update_layout(template=f"deadstock_{current_mode()}",
+        paper_bgcolor=colors["surface"], plot_bgcolor=colors["surface"],
+        font=dict(color=colors["text"], size=13), title=dict(x=.02), margin=dict(l=24, r=24, t=64, b=64))
     for trace in fig.data:
-        if trace.type=="bar":
-            trace.marker.line.width=0
-            if trace.orientation=="h":
-                fig.update_yaxes(automargin=True)
-                fig.update_layout(height=max(360,min(850,110+36*len(trace.y))) if trace.y is not None else 400)
-        elif trace.type=="pie":
-            trace.update(textinfo="percent",textposition="inside",marker=dict(line=dict(color="#FFFFFF",width=2)))
-    fig.update_xaxes(automargin=True)
-    fig.update_yaxes(automargin=True)
+        if trace.type == "bar":
+            trace.marker.line.width = 0
+            if trace.orientation == "h":
+                fig.update_layout(height=max(360, min(850, 110 + 36 * len(trace.y))) if trace.y is not None else 400)
+        elif trace.type == "pie":
+            trace.update(textinfo="percent", textposition="inside", marker=dict(line=dict(color=colors["surface"], width=2)))
+    fig.update_xaxes(automargin=True, gridcolor=colors["grid"])
+    fig.update_yaxes(automargin=True, gridcolor=colors["grid"])
     return fig
 
+
 def render_chart(fig, **kwargs):
-    kwargs.pop("theme",None)
-    st.plotly_chart(style_chart(fig),theme=None,**kwargs)
+    kwargs.pop("theme", None)
+    st.plotly_chart(style_chart(fig), theme=None, **kwargs)

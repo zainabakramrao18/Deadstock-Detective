@@ -132,7 +132,7 @@ def show_segmentation_dashboard(df):
                 title="ABC Product Classification",
                 color="Class",
                 color_discrete_map={
-                    "A": "#16847B",
+                    "A": "#12A594",
                     "B": "#3B82F6",
                     "C": "#64748B"
                 }
@@ -160,9 +160,9 @@ def show_segmentation_dashboard(df):
                 title="XYZ Demand Variability",
                 color="Class",
                 color_discrete_map={
-                    "X": "#16847B",
-                    "Y": "#C58A35",
-                    "Z": "#B94E59"
+                    "X": "#12A594",
+                    "Y": "#E09B2D",
+                    "Z": "#D9486E"
                 }
             )
 

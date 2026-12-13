@@ -181,7 +181,7 @@ def segment_inventory(df):
             "period_2_sales",
             "period_3_sales"
         ]
-    ]
+    ].astype(float)  # uploaded data can arrive as nullable/object types
 
     result["mean_monthly_demand"] = (
         periods.mean(axis=1)
