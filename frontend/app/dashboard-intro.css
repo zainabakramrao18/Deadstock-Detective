@@ -2,6 +2,7 @@
   --art-ink: #bba9ff;
   --art-bright: #e0d8ff;
   --intro-shade: #231b45;
+  --art-line: color-mix(in srgb, var(--art-ink) 42%, transparent);
   display: grid;
   grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   min-height: 224px;
@@ -42,7 +43,7 @@
   background-size: 24px 24px;
   mask-image: radial-gradient(ellipse at 50% 52%, #000 10%, transparent 73%);
 }
-.intro-diagram { position: relative; width: min(320px, 96%); height: 172px; --art-line: color-mix(in srgb, var(--art-ink) 42%, transparent); }
+.intro-diagram { position: relative; width: min(320px, 96%); height: 172px; }
 .intro-diagram i, .intro-diagram b { display: block; }
 .shell:not(.reduced) .dashboard-intro-copy { animation: intro-arrive .48s var(--motion-ease) both; }
 @keyframes intro-arrive { from { opacity: .48; translate: 0 7px; } }

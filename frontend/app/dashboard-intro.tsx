@@ -1,4 +1,11 @@
-import type { CSSProperties } from "react";
+"use client";
+
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import {
+  BellRing, BrainCircuit, ChartNoAxesCombined, CircleDollarSign, ClipboardCheck, FileSpreadsheet,
+  GitBranch, Layers3, ListChecks, Package, Pause, Play, ScanSearch, Tags, TrendingUp, Upload,
+  type LucideIcon,
+} from "lucide-react";
 import type { Page } from "./inventory";
 import "./dashboard-intro.css";
 import "./dashboard-intro-scenes.css";
@@ -63,6 +70,13 @@ const content = {
 } as const;
 
 type IntroPage = keyof typeof content;
+
+const movingIcons: Record<IntroPage, LucideIcon> = {
+  risk: ScanSearch, forecast: TrendingUp, warnings: BellRing, transfers: Package,
+  actions: ListChecks, recovery: CircleDollarSign, tracker: ClipboardCheck,
+  reports: ChartNoAxesCombined, upload: Upload, ai: BrainCircuit, segments: Layers3,
+  scenarios: GitBranch, markdown: Tags, data: FileSpreadsheet,
+};
 
 function Visual({ page }: { page: IntroPage }) {
   switch (page) {
@@ -154,14 +168,39 @@ function Visual({ page }: { page: IntroPage }) {
   </div>;
 }
 
-export function DashboardIntro({ page }: { page: Page }) {
+export function DashboardIntro({ page, reduced }: { page: Page; reduced: boolean }) {
+  const section = useRef<HTMLElement>(null);
+  const [paused, setPaused] = useState(false);
+  const [visible, setVisible] = useState(true);
+  useEffect(() => {
+    if (reduced || !section.current || !("IntersectionObserver" in window)) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(section.current);
+    return () => observer.disconnect();
+  }, [reduced]);
+
   if (!Object.hasOwn(content, page)) return null;
   const intro = page as IntroPage;
-  return <section className="dashboard-intro" data-intro={intro} aria-labelledby="dashboard-intro-title">
+  const Icon = movingIcons[intro];
+
+  return <section ref={section} className="dashboard-intro" data-intro={intro}
+    data-animation-paused={paused || !visible || undefined} aria-labelledby="dashboard-intro-title">
     <div className="dashboard-intro-copy">
       <h2 id="dashboard-intro-title">{content[intro].title}</h2>
       <p>{content[intro].description}</p>
     </div>
-    <div className="dashboard-intro-art" aria-hidden="true"><Visual page={intro} /></div>
+    <div className="dashboard-intro-art">
+      <div className="dashboard-intro-illustration" aria-hidden="true">
+        <Visual page={intro} />
+        <div className="intro-motion-track">
+          <span className="intro-motion-icon"><Icon size={19} strokeWidth={1.8} /></span>
+        </div>
+      </div>
+      {!reduced && <button type="button" className="intro-motion-button"
+        aria-label={paused ? "Resume header animation" : "Pause header animation"}
+        onClick={() => setPaused(value => !value)}>
+        {paused ? <Play size={15} aria-hidden="true" /> : <Pause size={15} aria-hidden="true" />}
+      </button>}
+    </div>
   </section>;
 }
