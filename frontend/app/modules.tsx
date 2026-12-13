@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { DashboardIntro } from "./dashboard-intro";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Download, ExternalLink } from "lucide-react";
 import { amount, download, label, show, useModule, type Page, type Payload, type Query, type Row } from "./inventory";
 import { Bar, Chart, Metrics, TransferRoutes, riskColor, useRevealOnScreen } from "./visuals";
@@ -259,6 +260,7 @@ export function Modules({ page, base, risks, target, onTrack }: {
   const p = Number(settings.page ?? 0);
   const number = Number(data?.total ?? 0);
   return <>
+    <DashboardIntro page={page} />
     {page !== "overview" && <section className="panel toolbar">
       {!["scenarios"].includes(page) && <Field name={page === "recovery" ? "Find inventory to simulate" : "Find a product, store or risk"}>
         <input type="search" maxLength={150} value={String(settings.search ?? "")}
