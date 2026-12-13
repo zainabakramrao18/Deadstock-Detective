@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 
 import pandas as pd
 import streamlit as st
@@ -42,8 +43,7 @@ def show_transfer_dashboard(df):
         return
 
     transfers = df[
-        df["recommended_action"]
-        == "Evaluate Store Transfer"
+        df["suggested_transfer_units"] > 0
     ].copy()
 
     if transfers.empty:
@@ -174,80 +174,18 @@ def show_transfer_dashboard(df):
 
     routes = routes.head(max_routes)
 
-    source_labels = [
-        f"From {store}"
-        for store in routes["store_id"].unique()
-    ]
-
-    target_labels = [
-        f"To {store}"
-        for store in routes["target_store"].unique()
-    ]
-
-    labels = source_labels + target_labels
-
-    node_map = {
-        label: index
-        for index, label in enumerate(labels)
-    }
-
-    source_indices = [
-        node_map[f"From {store}"]
-        for store in routes["store_id"]
-    ]
-
-    target_indices = [
-        node_map[f"To {store}"]
-        for store in routes["target_store"]
-    ]
-
-    fig = go.Figure(
-        go.Sankey(
-            arrangement="snap",
-
-            node=dict(
-                pad=20,
-                thickness=18,
-                label=labels,
-                color=(
-                    ["#64748B"] * len(source_labels)
-                    + ["#14B8A6"] * len(target_labels)
-                ),
-                line=dict(
-                    color="#334155",
-                    width=0.5
-                )
-            ),
-
-            link=dict(
-                source=source_indices,
-                target=target_indices,
-                value=routes[
-                    "suggested_transfer_units"
-                ].tolist(),
-                color="rgba(20,184,166,0.35)"
-            )
-        )
-    )
-
-    fig.update_layout(
-        height=550,
-        font_size=12,
-        margin=dict(
-            l=20, r=20, t=20, b=20
-        )
-    )
-
-    st.plotly_chart(
-        fig,
-        use_container_width=True
-    )
-
-    st.caption(
-        "Flow thickness represents proposed "
-        "transfer quantities. Hover over a flow "
-        "to inspect its unit count."
-    )
+    fig = go.Figure()
+    sources = sorted(routes["store_id"].unique())
+    targets = sorted(routes["target_store"].unique())
+    sy = {v:i/max(1,len(sources)-1) for i,v in enumerate(sources)}
+    ty = {v:i/max(1,len(targets)-1) for i,v in enumerate(targets)}
+    for row in routes.itertuples(index=False):
+        fig.add_trace(go.Scatter(x=[0,1],y=[sy[row.store_id],ty[row.target_store]],mode="lines",line=dict(color="rgba(49,92,155,.45)",width=1.5),hovertemplate=f"{row.store_id} → {row.target_store}: {row.suggested_transfer_units} units<extra></extra>",showlegend=False))
+    for x, nodes, positions, color, pos in [(0,sources,sy,"#315C9B","middle left"),(1,targets,ty,"#16847B","middle right")]:
+        fig.add_trace(go.Scatter(x=[x]*len(nodes),y=[positions[v] for v in nodes],text=nodes,mode="markers+text",textposition=pos,marker=dict(size=9,color=color),showlegend=False))
+    fig.update_layout(height=max(340,min(850,80+30*max(len(sources),len(targets)))),xaxis=dict(range=[-.35,1.35],tickvals=[0,1],ticktext=["Source","Destination"],showgrid=False,zeroline=False),yaxis=dict(visible=False,range=[-.08,1.08]))
+    render_chart(fig,use_container_width=True)
+    st.caption("Each thin line is a proposed source-to-destination route. Hover for quantities; lines do not represent geographic distance.")
 
     # ==============================================
     # STORE-LEVEL ANALYTICS
@@ -275,7 +213,7 @@ def show_transfer_dashboard(df):
             y="store_id",
             orientation="h",
             title="Top Source Stores",
-            color_discrete_sequence=["#F97316"],
+            color_discrete_sequence=["#C47735"],
             labels={
                 "suggested_transfer_units":
                     "Outgoing Units",
@@ -287,7 +225,7 @@ def show_transfer_dashboard(df):
             categoryorder="total ascending"
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -312,7 +250,7 @@ def show_transfer_dashboard(df):
             y="target_store",
             orientation="h",
             title="Top Destination Stores",
-            color_discrete_sequence=["#14B8A6"],
+            color_discrete_sequence=["#16847B"],
             labels={
                 "suggested_transfer_units":
                     "Incoming Units",
@@ -324,7 +262,7 @@ def show_transfer_dashboard(df):
             categoryorder="total ascending"
         )
 
-        st.plotly_chart(
+        render_chart(
             fig,
             use_container_width=True
         )
@@ -426,11 +364,11 @@ def show_transfer_dashboard(df):
         title="Individual Transfer Impact",
         color_discrete_map={
             "Before": "#64748B",
-            "After": "#14B8A6"
+            "After": "#16847B"
         }
     )
 
-    st.plotly_chart(
+    render_chart(
         fig,
         use_container_width=True
     )
