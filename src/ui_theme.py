@@ -104,6 +104,23 @@ input::placeholder, textarea::placeholder {color:var(--muted)!important;-webkit-
 .st-key-executive_brief {border:1px solid var(--border);border-radius:16px;padding:18px;background:var(--surface);animation:ds-enter .8s ease both}
 .st-key-top_navigation button, [data-testid="stBaseButton-primary"] {transition:transform .18s,box-shadow .18s}
 .st-key-top_navigation button:hover, [data-testid="stBaseButton-primary"]:hover {transform:translateY(-2px)}
+ .st-key-side_navigation [data-testid="stVerticalBlock"] {gap:4px}
+.st-key-side_navigation button {justify-content:flex-start;border:0;border-radius:8px;min-height:36px;transition:transform .2s,background .2s}
+.st-key-side_navigation button:hover {transform:translateX(4px);background:var(--soft)}
+.st-key-side_navigation button p {font-size:13px;text-align:left}
+.st-key-side_navigation [data-testid="stBaseButton-primary"] {box-shadow:0 4px 12px #00000018}
+.st-key-side_navigation [data-testid="stBaseButton-primary"]:hover {background:var(--primary)}
+[data-testid="stSidebar"] [data-testid="stSidebarContent"] {padding-top:1rem}
+@keyframes ds-grow-up {from{transform:scaleY(0);opacity:.4}to{transform:scaleY(1);opacity:1}}
+@keyframes ds-grow-right {from{transform:scaleX(0);opacity:.4}to{transform:scaleX(1);opacity:1}}
+@keyframes ds-reveal {from{opacity:0}to{opacity:1}}
+[data-testid="stPlotlyChart"] .barlayer .point path {transform-box:fill-box;transform-origin:center bottom;animation:ds-grow-up .85s cubic-bezier(.2,.7,.2,1) both}
+[data-testid="stPlotlyChart"] .barlayer .trace.bars .point:nth-child(2) path {animation-delay:.09s}
+[data-testid="stPlotlyChart"] .barlayer .trace.bars .point:nth-child(3) path {animation-delay:.18s}
+[data-testid="stPlotlyChart"] .indicatorlayer {animation:ds-reveal 1.1s ease both}
+[data-testid="stPlotlyChart"] .scatterlayer .js-line {animation:ds-reveal 1.2s ease both}
+[data-testid="stPlotlyChart"] .pielayer {animation:ds-reveal 1s ease both}
+[data-testid="stPlotlyChart"]:hover {box-shadow:0 6px 24px #00000012;transition:box-shadow .25s}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.ds-brand{padding:20px}}
 """
