@@ -4,15 +4,22 @@ import plotly.graph_objects as go
 
 # One place to change the colours of the whole app.
 THEMES = {
-    "light": dict(bg="#F7F6FB", surface="#FFFFFF", side="#EFEDF8", border="#E2DFF0",
-                  text="#1D1A33", muted="#5F5B78", primary="#5B4BDB", soft="#ECE9FD",
+    "light": dict(bg="#F3F6FA", surface="#FFFFFF", side="#E8EEF6", border="#E2DFF0",
+                  text="#142740", muted="#5F5B78", primary="#5B4BDB", soft="#ECE9FD",
                   grid="#ECEAF4"),
-    "dark": dict(bg="#12111A", surface="#1C1A28", side="#171522", border="#322F46",
+    "dark": dict(bg="#0F172A", surface="#1E293B", side="#171522", border="#322F46",
                  text="#EEECF8", muted="#A9A5C2", primary="#7C6CF0", soft="#2B2650",
                  grid="#2D2A40"),
 }
 PALETTE = ["#6D5DE7", "#12A594", "#E5679A", "#E09B2D", "#3E9BD6", "#8A87A3"]
 
+
+ACCENTS = {"Corporate Navy":"#315C9B","Royal Indigo":"#6355CF","Emerald Teal":"#16847B","Graphite":"#64748B","Electric Blue":"#2563EB","Amethyst":"#9333EA"}
+
+def current_colors():
+    colors = THEMES[current_mode()].copy()
+    colors["primary"] = ACCENTS.get(st.session_state.get("accent_palette"), ACCENTS["Corporate Navy"])
+    return colors
 
 def current_mode():
     return "dark" if st.session_state.get("dark_mode") else "light"
@@ -21,7 +28,7 @@ def current_mode():
 def _template(c):
     axis = dict(automargin=True, gridcolor=c["grid"], zerolinecolor=c["border"])
     return go.layout.Template(layout=go.Layout(
-        paper_bgcolor=c["surface"], plot_bgcolor=c["surface"], colorway=PALETTE,
+        paper_bgcolor=c["surface"], plot_bgcolor=c["surface"], colorway=[c["primary"], *PALETTE[1:]],
         font=dict(family="Inter, Arial, sans-serif", color=c["text"], size=13),
         title=dict(x=.02, font=dict(size=16, color=c["text"])),
         margin=dict(l=24, r=24, t=64, b=48), bargap=.32, xaxis=axis, yaxis=axis,
@@ -73,10 +80,17 @@ CSS = """
 .st-key-floating_copilot button {background:var(--primary)!important;border-radius:50%;width:58px;height:58px;font-size:24px}
 [data-testid="stExpander"] summary, [data-testid="stExpander"] summary:hover {background:var(--surface);color:var(--text)}
 input::placeholder, textarea::placeholder {color:var(--muted)!important;-webkit-text-fill-color:var(--muted)!important;opacity:1}
-.ds-brand {background:linear-gradient(115deg,#2A1F6F,#5B4BDB 65%,#8D5BD6);border-radius:18px;padding:28px 32px;margin-bottom:8px}
+.ds-brand {background:linear-gradient(115deg,#142740,var(--primary));border-radius:18px;padding:28px 32px;margin-bottom:8px}
 :is(.stApp,[role="dialog"]) .ds-brand h1, :is(.stApp,[role="dialog"]) .ds-brand p, :is(.stApp,[role="dialog"]) .ds-brand div {color:#fff}
 .ds-brand h1 {font-size:clamp(1.8rem,3.5vw,2.8rem);margin:0;padding:0}
 .ds-brand p {margin:8px 0 0}
+.st-key-enterprise_header {background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px}
+.st-key-enterprise_header button {min-height:40px}
+[data-testid="stMetric"], [data-testid="stPlotlyChart"], [data-testid="stAlert"] {animation:ds-enter .45s ease-out both}
+[data-testid="stMetric"] {transition:box-shadow .2s,transform .2s}
+[data-testid="stMetric"]:hover {transform:translateY(-2px);box-shadow:0 8px 24px #00000012}
+@keyframes ds-enter {from{opacity:.25;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:700px){.ds-brand{padding:20px}}
 """
 
@@ -88,22 +102,27 @@ DARK_CSS = """
 
 def apply_premium_theme():
     mode = current_mode()
-    colors = THEMES[mode]
+    colors = current_colors()
     variables = ":root{" + "".join(f"--{k}:{v};" for k, v in colors.items()) + "}"
     extra = DARK_CSS if mode == "dark" else ""
     st.markdown(f"<style>{variables}{CSS}{extra}</style>", unsafe_allow_html=True)
 
 
 def show_command_center_banner():
-    st.markdown('<section class="ds-brand"><h1>◈ DeadStock Detective</h1><p>Detect risk · Protect working capital · Plan recovery</p></section>', unsafe_allow_html=True)
+    st.markdown('<section class="ds-brand"><h1>◈ DeadStock Detective</h1><p>AI-Powered Inventory Intelligence &amp; Financial Recovery</p><p>Detect risk · Protect working capital · Plan recovery</p></section>', unsafe_allow_html=True)
 
 
 def style_chart(fig):
-    colors = THEMES[current_mode()]
+    colors = current_colors()
     fig.update_layout(template=f"deadstock_{current_mode()}",
         paper_bgcolor=colors["surface"], plot_bgcolor=colors["surface"],
-        font=dict(color=colors["text"], size=13), title=dict(x=.02), margin=dict(l=24, r=24, t=64, b=64))
+        colorway=[colors["primary"], *PALETTE[1:]], font=dict(color=colors["text"], size=13), title=dict(x=.02), margin=dict(l=24, r=24, t=64, b=64))
     for trace in fig.data:
+        if trace.type in ("bar", "scatter", "histogram"):
+            if isinstance(trace.marker.color, str) and trace.marker.color.lower() in ("#6d5de7", "#315c9b", "#5b4bdb"):
+                trace.marker.color = colors["primary"]
+            if trace.type == "scatter" and isinstance(trace.line.color, str) and trace.line.color.lower() in ("#6d5de7", "#315c9b", "#5b4bdb"):
+                trace.line.color = colors["primary"]
         if trace.type == "bar":
             trace.marker.line.width = 0
             if trace.orientation == "h":
