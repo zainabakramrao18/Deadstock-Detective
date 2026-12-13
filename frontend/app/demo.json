@@ -1,0 +1,563 @@
+{
+  "financial_summary": [
+    {
+      "total_inventory_value": 1816946.0708,
+      "capital_at_risk": 1388010.2865,
+      "risk_percentage": 76.39248675602462,
+      "total_products": 1841,
+      "total_stores": 40,
+      "total_records": 19596,
+      "total_units": 37576,
+      "dead_stock_records": 13261,
+      "dead_stock_units": 24097,
+      "dead_stock_value": 1214478.8532,
+      "high_risk_records": 15148,
+      "potential_revenue": 3616819.340000001,
+      "average_risk_score": 79.4395596040008
+    }
+  ],
+  "division_analysis": [
+    {
+      "division": "Scholar Footwear",
+      "unique_products": 652,
+      "product_store_records": 9241,
+      "total_units": 20690,
+      "inventory_value": 1053376.8497,
+      "capital_at_risk": 754809.726,
+      "average_risk_score": 74.46956065360891,
+      "recent_sales": 2822,
+      "risk_percentage": 71.65619086986472
+    },
+    {
+      "division": "Femme Footwear",
+      "unique_products": 576,
+      "product_store_records": 6932,
+      "total_units": 10194,
+      "inventory_value": 668281.369,
+      "capital_at_risk": 560281.129,
+      "average_risk_score": 86.1502654356607,
+      "recent_sales": 730,
+      "risk_percentage": 83.83910654854722
+    },
+    {
+      "division": "Junior Apparel",
+      "unique_products": 613,
+      "product_store_records": 3423,
+      "total_units": 6692,
+      "inventory_value": 95287.8521,
+      "capital_at_risk": 72919.4315,
+      "average_risk_score": 79.26694712240725,
+      "recent_sales": 691,
+      "risk_percentage": 76.5254225937159
+    }
+  ],
+  "risk_financial_analysis": [
+    {
+      "risk_category": "Potential Dead Stock",
+      "unique_products": 1614,
+      "product_store_records": 13261,
+      "total_units": 24097,
+      "inventory_value": 1214478.8532,
+      "capital_at_risk": 1214478.8532,
+      "average_risk_score": 94.39436694065304,
+      "recent_sales": 0,
+      "risk_percentage": 100
+    },
+    {
+      "risk_category": "At Risk",
+      "unique_products": 761,
+      "product_store_records": 1887,
+      "total_units": 3772,
+      "inventory_value": 173531.4333,
+      "capital_at_risk": 173531.4333,
+      "average_risk_score": 69.73173820879704,
+      "recent_sales": 10,
+      "risk_percentage": 100
+    },
+    {
+      "risk_category": "Healthy",
+      "unique_products": 886,
+      "product_store_records": 2612,
+      "total_units": 4739,
+      "inventory_value": 218243.8095,
+      "capital_at_risk": 0,
+      "average_risk_score": 14.012553598774886,
+      "recent_sales": 3698,
+      "risk_percentage": 0
+    },
+    {
+      "risk_category": "Needs Review",
+      "unique_products": 552,
+      "product_store_records": 1331,
+      "total_units": 2686,
+      "inventory_value": 120545.1531,
+      "capital_at_risk": 0,
+      "average_risk_score": 90.51478587528175,
+      "recent_sales": 0,
+      "risk_percentage": 0
+    },
+    {
+      "risk_category": "Slow Moving",
+      "unique_products": 218,
+      "product_store_records": 505,
+      "total_units": 2282,
+      "inventory_value": 90146.8217,
+      "capital_at_risk": 0,
+      "average_risk_score": 32.226039603960395,
+      "recent_sales": 535,
+      "risk_percentage": 0
+    }
+  ],
+  "store_analysis": [
+    {
+      "store_id": "STR-1308",
+      "unique_products": 852,
+      "product_store_records": 852,
+      "total_units": 1625,
+      "inventory_value": 64467.7101,
+      "capital_at_risk": 51636.08,
+      "average_risk_score": 86.27904929577464,
+      "recent_sales": 95,
+      "risk_percentage": 80.0960355500513
+    },
+    {
+      "store_id": "STR-1253",
+      "unique_products": 723,
+      "product_store_records": 723,
+      "total_units": 1386,
+      "inventory_value": 60271.6894,
+      "capital_at_risk": 49832.3693,
+      "average_risk_score": 83.47972337482712,
+      "recent_sales": 92,
+      "risk_percentage": 82.67956281975397
+    },
+    {
+      "store_id": "STR-1237",
+      "unique_products": 641,
+      "product_store_records": 641,
+      "total_units": 1251,
+      "inventory_value": 52981.4821,
+      "capital_at_risk": 43930.9016,
+      "average_risk_score": 85.09566302652107,
+      "recent_sales": 63,
+      "risk_percentage": 82.91746447765
+    },
+    {
+      "store_id": "STR-1255",
+      "unique_products": 676,
+      "product_store_records": 676,
+      "total_units": 1226,
+      "inventory_value": 53341.5006,
+      "capital_at_risk": 43565.5601,
+      "average_risk_score": 83.26193786982249,
+      "recent_sales": 94,
+      "risk_percentage": 81.67291810309514
+    },
+    {
+      "store_id": "STR-1348",
+      "unique_products": 707,
+      "product_store_records": 707,
+      "total_units": 1227,
+      "inventory_value": 52761.5103,
+      "capital_at_risk": 42179.9498,
+      "average_risk_score": 84.41257425742575,
+      "recent_sales": 98,
+      "risk_percentage": 79.94454586338861
+    },
+    {
+      "store_id": "STR-1044",
+      "unique_products": 615,
+      "product_store_records": 615,
+      "total_units": 1187,
+      "inventory_value": 55372.5308,
+      "capital_at_risk": 41213.5903,
+      "average_risk_score": 76.6319024390244,
+      "recent_sales": 157,
+      "risk_percentage": 74.42966702905333
+    },
+    {
+      "store_id": "STR-1353",
+      "unique_products": 462,
+      "product_store_records": 462,
+      "total_units": 879,
+      "inventory_value": 48805.2596,
+      "capital_at_risk": 40892.0693,
+      "average_risk_score": 86.40991341991341,
+      "recent_sales": 48,
+      "risk_percentage": 83.78619360934616
+    },
+    {
+      "store_id": "STR-1229",
+      "unique_products": 430,
+      "product_store_records": 430,
+      "total_units": 896,
+      "inventory_value": 51037.498999999996,
+      "capital_at_risk": 40060.2499,
+      "average_risk_score": 75.99530232558139,
+      "recent_sales": 108,
+      "risk_percentage": 78.49179659058137
+    },
+    {
+      "store_id": "STR-1344",
+      "unique_products": 464,
+      "product_store_records": 464,
+      "total_units": 792,
+      "inventory_value": 45205.6707,
+      "capital_at_risk": 39501.3906,
+      "average_risk_score": 87.63314655172414,
+      "recent_sales": 40,
+      "risk_percentage": 87.38149437521784
+    },
+    {
+      "store_id": "STR-1114",
+      "unique_products": 621,
+      "product_store_records": 621,
+      "total_units": 1188,
+      "inventory_value": 49413.6395,
+      "capital_at_risk": 39342.1793,
+      "average_risk_score": 78.79088566827697,
+      "recent_sales": 124,
+      "risk_percentage": 79.61805626561875
+    },
+    {
+      "store_id": "STR-1010",
+      "unique_products": 596,
+      "product_store_records": 596,
+      "total_units": 1207,
+      "inventory_value": 52612.9204,
+      "capital_at_risk": 38038.1007,
+      "average_risk_score": 72.68213087248323,
+      "recent_sales": 187,
+      "risk_percentage": 72.29802187525026
+    },
+    {
+      "store_id": "STR-1222",
+      "unique_products": 457,
+      "product_store_records": 457,
+      "total_units": 868,
+      "inventory_value": 48358.4395,
+      "capital_at_risk": 37646.2296,
+      "average_risk_score": 78.44776805251641,
+      "recent_sales": 96,
+      "risk_percentage": 77.84831352963735
+    },
+    {
+      "store_id": "STR-1203",
+      "unique_products": 452,
+      "product_store_records": 452,
+      "total_units": 857,
+      "inventory_value": 48597.1794,
+      "capital_at_risk": 37282.3595,
+      "average_risk_score": 77.42730088495576,
+      "recent_sales": 116,
+      "risk_percentage": 76.71712630301337
+    },
+    {
+      "store_id": "STR-1198",
+      "unique_products": 679,
+      "product_store_records": 679,
+      "total_units": 1468,
+      "inventory_value": 53862.0407,
+      "capital_at_risk": 36960.7505,
+      "average_risk_score": 67.77916053019146,
+      "recent_sales": 305,
+      "risk_percentage": 68.6211476944653
+    },
+    {
+      "store_id": "STR-1305",
+      "unique_products": 448,
+      "product_store_records": 448,
+      "total_units": 859,
+      "inventory_value": 47142.2898,
+      "capital_at_risk": 36300.9003,
+      "average_risk_score": 82.09520089285715,
+      "recent_sales": 92,
+      "risk_percentage": 77.00283642140778
+    },
+    {
+      "store_id": "STR-1235",
+      "unique_products": 419,
+      "product_store_records": 419,
+      "total_units": 853,
+      "inventory_value": 46909.8407,
+      "capital_at_risk": 35826.6499,
+      "average_risk_score": 79.18062052505967,
+      "recent_sales": 98,
+      "risk_percentage": 76.37342051344889
+    },
+    {
+      "store_id": "STR-1109",
+      "unique_products": 604,
+      "product_store_records": 604,
+      "total_units": 1228,
+      "inventory_value": 49477.5699,
+      "capital_at_risk": 35824.6497,
+      "average_risk_score": 78.59307947019867,
+      "recent_sales": 126,
+      "risk_percentage": 72.40583919623748
+    },
+    {
+      "store_id": "STR-1194",
+      "unique_products": 518,
+      "product_store_records": 518,
+      "total_units": 1006,
+      "inventory_value": 47411.2218,
+      "capital_at_risk": 34952.2106,
+      "average_risk_score": 75.57575289575288,
+      "recent_sales": 129,
+      "risk_percentage": 73.72138762304581
+    },
+    {
+      "store_id": "STR-1075",
+      "unique_products": 465,
+      "product_store_records": 465,
+      "total_units": 917,
+      "inventory_value": 46290.5104,
+      "capital_at_risk": 34934.19,
+      "average_risk_score": 79.0254623655914,
+      "recent_sales": 98,
+      "risk_percentage": 75.46728195073003
+    },
+    {
+      "store_id": "STR-1107",
+      "unique_products": 574,
+      "product_store_records": 574,
+      "total_units": 1084,
+      "inventory_value": 46241.1209,
+      "capital_at_risk": 34748.1104,
+      "average_risk_score": 77.46219512195123,
+      "recent_sales": 139,
+      "risk_percentage": 75.14547598261181
+    },
+    {
+      "store_id": "STR-1335",
+      "unique_products": 397,
+      "product_store_records": 397,
+      "total_units": 713,
+      "inventory_value": 40646.3806,
+      "capital_at_risk": 34128.82,
+      "average_risk_score": 84.79906801007557,
+      "recent_sales": 68,
+      "risk_percentage": 83.96521288293994
+    },
+    {
+      "store_id": "STR-1234",
+      "unique_products": 434,
+      "product_store_records": 434,
+      "total_units": 766,
+      "inventory_value": 42478.6705,
+      "capital_at_risk": 33608.5106,
+      "average_risk_score": 85.6902534562212,
+      "recent_sales": 51,
+      "risk_percentage": 79.11855574670116
+    },
+    {
+      "store_id": "STR-1219",
+      "unique_products": 386,
+      "product_store_records": 386,
+      "total_units": 722,
+      "inventory_value": 40104.2494,
+      "capital_at_risk": 32460.5593,
+      "average_risk_score": 80.0718134715026,
+      "recent_sales": 71,
+      "risk_percentage": 80.94044842041103
+    },
+    {
+      "store_id": "STR-1145",
+      "unique_products": 605,
+      "product_store_records": 605,
+      "total_units": 1237,
+      "inventory_value": 46715.0297,
+      "capital_at_risk": 32422.7297,
+      "average_risk_score": 75.97314049586777,
+      "recent_sales": 158,
+      "risk_percentage": 69.4053496448917
+    },
+    {
+      "store_id": "STR-1163",
+      "unique_products": 434,
+      "product_store_records": 434,
+      "total_units": 763,
+      "inventory_value": 42464.2905,
+      "capital_at_risk": 32125.0406,
+      "average_risk_score": 77.8326267281106,
+      "recent_sales": 103,
+      "risk_percentage": 75.65189532602693
+    },
+    {
+      "store_id": "STR-1157",
+      "unique_products": 584,
+      "product_store_records": 584,
+      "total_units": 1143,
+      "inventory_value": 44151.8902,
+      "capital_at_risk": 31891.6501,
+      "average_risk_score": 77.06900684931507,
+      "recent_sales": 128,
+      "risk_percentage": 72.23167559879464
+    },
+    {
+      "store_id": "STR-1094",
+      "unique_products": 469,
+      "product_store_records": 469,
+      "total_units": 941,
+      "inventory_value": 43121.3604,
+      "capital_at_risk": 31763.1309,
+      "average_risk_score": 80.22528784648189,
+      "recent_sales": 85,
+      "risk_percentage": 73.65985350499285
+    },
+    {
+      "store_id": "STR-1074",
+      "unique_products": 411,
+      "product_store_records": 411,
+      "total_units": 741,
+      "inventory_value": 40092.6107,
+      "capital_at_risk": 31599.3708,
+      "average_risk_score": 80.97554744525547,
+      "recent_sales": 68,
+      "risk_percentage": 78.8159469994305
+    },
+    {
+      "store_id": "STR-1148",
+      "unique_products": 433,
+      "product_store_records": 433,
+      "total_units": 930,
+      "inventory_value": 43301.2004,
+      "capital_at_risk": 31595.3501,
+      "average_risk_score": 76.37542725173209,
+      "recent_sales": 117,
+      "risk_percentage": 72.96645314248609
+    },
+    {
+      "store_id": "STR-1149",
+      "unique_products": 352,
+      "product_store_records": 352,
+      "total_units": 662,
+      "inventory_value": 37647.8006,
+      "capital_at_risk": 30772.4605,
+      "average_risk_score": 83.578125,
+      "recent_sales": 52,
+      "risk_percentage": 81.73773768871906
+    },
+    {
+      "store_id": "STR-1350",
+      "unique_products": 358,
+      "product_store_records": 358,
+      "total_units": 701,
+      "inventory_value": 38551.5606,
+      "capital_at_risk": 28741.4501,
+      "average_risk_score": 80.61,
+      "recent_sales": 75,
+      "risk_percentage": 74.55327268904388
+    },
+    {
+      "store_id": "STR-1338",
+      "unique_products": 352,
+      "product_store_records": 352,
+      "total_units": 665,
+      "inventory_value": 37066.7607,
+      "capital_at_risk": 28502.0907,
+      "average_risk_score": 80.96150568181818,
+      "recent_sales": 78,
+      "risk_percentage": 76.89393451637656
+    },
+    {
+      "store_id": "STR-1369",
+      "unique_products": 393,
+      "product_store_records": 393,
+      "total_units": 685,
+      "inventory_value": 37374.1595,
+      "capital_at_risk": 28288.9897,
+      "average_risk_score": 81.95692111959288,
+      "recent_sales": 82,
+      "risk_percentage": 75.69130671687746
+    },
+    {
+      "store_id": "STR-1006",
+      "unique_products": 453,
+      "product_store_records": 453,
+      "total_units": 910,
+      "inventory_value": 44001.7301,
+      "capital_at_risk": 27787.95,
+      "average_risk_score": 69.36335540838851,
+      "recent_sales": 211,
+      "risk_percentage": 63.15194865485528
+    },
+    {
+      "store_id": "STR-1105",
+      "unique_products": 375,
+      "product_store_records": 375,
+      "total_units": 639,
+      "inventory_value": 34578.9198,
+      "capital_at_risk": 27668.4099,
+      "average_risk_score": 82.08864,
+      "recent_sales": 54,
+      "risk_percentage": 80.01525224047049
+    },
+    {
+      "store_id": "STR-1080",
+      "unique_products": 362,
+      "product_store_records": 362,
+      "total_units": 737,
+      "inventory_value": 41136.2392,
+      "capital_at_risk": 27359.1303,
+      "average_risk_score": 72.65618784530388,
+      "recent_sales": 135,
+      "risk_percentage": 66.50858423635381
+    },
+    {
+      "store_id": "STR-1026",
+      "unique_products": 372,
+      "product_store_records": 372,
+      "total_units": 664,
+      "inventory_value": 36598.3206,
+      "capital_at_risk": 27081.8004,
+      "average_risk_score": 76.26852150537634,
+      "recent_sales": 107,
+      "risk_percentage": 73.99738555216658
+    },
+    {
+      "store_id": "STR-1038",
+      "unique_products": 371,
+      "product_store_records": 371,
+      "total_units": 739,
+      "inventory_value": 40722.8595,
+      "capital_at_risk": 26913.6299,
+      "average_risk_score": 74.47140161725068,
+      "recent_sales": 119,
+      "risk_percentage": 66.0897349313105
+    },
+    {
+      "store_id": "STR-1082",
+      "unique_products": 341,
+      "product_store_records": 341,
+      "total_units": 627,
+      "inventory_value": 33517.4403,
+      "capital_at_risk": 24443.7503,
+      "average_risk_score": 77.5450439882698,
+      "recent_sales": 104,
+      "risk_percentage": 72.92845181855967
+    },
+    {
+      "store_id": "STR-1085",
+      "unique_products": 311,
+      "product_store_records": 311,
+      "total_units": 587,
+      "inventory_value": 32112.9719,
+      "capital_at_risk": 24186.9712,
+      "average_risk_score": 79.11003215434084,
+      "recent_sales": 72,
+      "risk_percentage": 75.31838309863808
+    }
+  ],
+  "transfer_summary": [
+    {
+      "transfer_opportunities": 111,
+      "total_transfer_units": 221,
+      "transfer_inventory_value": 10152.029999999999,
+      "source_stores": 35,
+      "destination_stores": 29,
+      "unique_transfer_products": 72
+    }
+  ]
+}
