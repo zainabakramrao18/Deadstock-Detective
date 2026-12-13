@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type CSSProperties, type FormEvent } from "react";
 import { WarehouseHero } from "./warehouse-hero";
+import { DashboardIntro } from "./dashboard-intro";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftRight, Bell, Brain, ChartNoAxesCombined, ClipboardList, FileText, LayoutDashboard,
@@ -275,7 +276,8 @@ export default function Home() {
           {options.error && <p className="methodology" role="alert">{options.error} <button onClick={options.retry}>Retry filters</button></p>}
           <motion.div className="stack" data-dashboard={page} key={page + "/" + (page === "upload" ? "source-files" : dataset.key) + "/" + targetKey} initial={reduced ? false : { opacity: .65, y: page === "overview" ? 0 : 5 }}
             animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .22 }}>
-            {page === "overview" && <WarehouseHero reduced={reduced} onInvestigate={() => navigate("risk")} />}
+            {page === "overview" ? <WarehouseHero reduced={reduced} onInvestigate={() => navigate("risk")} />
+              : <DashboardIntro page={page} />}
             {page === "upload" ? <UploadWorkspace dataset={dataset.token} activate={(result, name) => void activate(result, name)} restore={clearDataset} />
               : page === "reports" ? <Reports base={base} actions={actionStore.actions} />
               : page === "tracker" ? <Tracker key={user?.id ?? "guest"} storage={actionStore} signedIn={Boolean(user)} draft={draft} />

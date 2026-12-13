@@ -1,10 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import { DashboardIntro } from "./dashboard-intro";
 import { ArrowDown, ArrowUp, ChevronLeft, ChevronRight, Download, ExternalLink } from "lucide-react";
 import { amount, download, label, show, useModule, type Page, type Payload, type Query, type Row } from "./inventory";
-import { Bar, Chart, Metrics, TransferRoutes, riskColor, useRevealOnScreen } from "./visuals";
+import { Bar, Chart, InventoryRiskGauge, Metrics, TransferRoutes, riskColor, useRevealOnScreen } from "./visuals";
 
 const identifiers = ["product_id", "product_name", "store_id"];
 const standard: Partial<Record<Page, string[]>> = {
@@ -176,11 +175,7 @@ function Visuals({ page, data }: { page: Page; data: Payload }) {
   }
   if (page === "risk" && data.summary) return <div className="charts">
     <Bar title="Flagged inventory cost by risk classification" rows={rows} name="risk_category" fields={["sum"]} />
-    <Chart title="Average inventory risk score" option={{
-      series: [{ type: "gauge", min: 0, max: 100, progress: { show: true, width: 12 },
-        axisLine: { lineStyle: { width: 12 } }, detail: { formatter: "{value} / 100", fontSize: 22 },
-        data: [{ value: Math.round(Number(data.summary.average_risk_score ?? 0)) }] }],
-    }} />
+    <InventoryRiskGauge value={data.summary.average_risk_score == null ? NaN : Number(data.summary.average_risk_score)} />
   </div>;
   if (page === "forecast") return <>
     <Bar title="Projected excess cost by forecast status" rows={rows} name="forecast_status" fields={["sum"]} />
@@ -260,7 +255,6 @@ export function Modules({ page, base, risks, target, onTrack }: {
   const p = Number(settings.page ?? 0);
   const number = Number(data?.total ?? 0);
   return <>
-    <DashboardIntro page={page} />
     {page !== "overview" && <section className="panel toolbar">
       {!["scenarios"].includes(page) && <Field name={page === "recovery" ? "Find inventory to simulate" : "Find a product, store or risk"}>
         <input type="search" maxLength={150} value={String(settings.search ?? "")}

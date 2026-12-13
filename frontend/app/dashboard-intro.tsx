@@ -1,8 +1,45 @@
 import type { CSSProperties } from "react";
 import type { Page } from "./inventory";
 import "./dashboard-intro.css";
+import "./dashboard-intro-scenes.css";
 
 const content = {
+  risk: {
+    title: "Find where inventory risk is building.",
+    description: "Inspect flagged stock by product and store, then review the signals behind each risk score.",
+  },
+  forecast: {
+    title: "Plan for the demand ahead.",
+    description: "Compare forecast methods and inventory coverage across your selected horizon.",
+  },
+  warnings: {
+    title: "Catch warning signs early.",
+    description: "Review alerts for falling demand, excess inventory, and potential stockouts before deciding what to investigate.",
+  },
+  transfers: {
+    title: "Move stock where it can sell.",
+    description: "Compare suggested store-to-store transfers and review the highest-volume routes and destination capacity.",
+  },
+  actions: {
+    title: "See which actions to take first.",
+    description: "Review prioritized recommendations for transfers, markdowns, replenishment, and other follow-up.",
+  },
+  recovery: {
+    title: "Explore how much value you can recover.",
+    description: "Test discount and sell-through assumptions on an item to compare revenue, margin, and capital released.",
+  },
+  tracker: {
+    title: "Follow actions through to completion.",
+    description: "Assign an owner, set a deadline, and track approvals, progress, and outcomes.",
+  },
+  reports: {
+    title: "Prepare insights to share.",
+    description: "Create an executive PDF, Excel workbook, or CSV for your next inventory review.",
+  },
+  upload: {
+    title: "Bring your own inventory into view.",
+    description: "Import sales and inventory files, match the columns, and check validation results before analyzing them.",
+  },
   ai: {
     title: "Spot stock likely to stall.",
     description: "Review predicted sales inactivity and adjust the watchlist threshold to focus on the products that need attention.",
@@ -28,6 +65,60 @@ const content = {
 type IntroPage = keyof typeof content;
 
 function Visual({ page }: { page: IntroPage }) {
+  switch (page) {
+    case "risk":
+      return <div className="intro-diagram risk-scene">
+        <div className="risk-grid">{Array.from({ length: 20 }, (_, index) => <i key={index} className={index === 7 ? "risk-flag" : undefined} />)}</div>
+        <div className="risk-lens"><span /></div>
+      </div>;
+    case "forecast":
+      return <div className="intro-diagram forecast-scene">
+        <div className="forecast-axis" />
+        <div className="forecast-path">
+          <i /><i /><i /><i /><i /><i />
+        </div>
+        <div className="forecast-captions"><span>Sales history</span><span>Forecast</span></div>
+      </div>;
+    case "warnings":
+      return <div className="intro-diagram warning-scene">
+        <div className="warning-beacon"><i /><i /><b>!</b></div>
+        <div className="warning-signals"><span>Demand</span><span>Coverage</span><span>Stockout</span></div>
+      </div>;
+    case "transfers":
+      return <div className="intro-diagram transfer-scene">
+        <div className="transfer-rail"><span /><span /><i /></div>
+        <div className="transfer-store"><i /><span>Source</span></div>
+        <div className="transfer-store"><i /><span>Destination</span></div>
+      </div>;
+    case "actions":
+      return <div className="intro-diagram priority-scene">
+        {["Transfer", "Markdown", "Replenish"].map((name, index) =>
+          <div key={name} style={{ "--item": index } as CSSProperties}><span>{index + 1}</span>{name}<i /></div>)}
+      </div>;
+    case "recovery":
+      return <div className="intro-diagram recovery-scene">
+        <div className="recovery-baseline"><span>At risk</span><i /></div>
+        <div className="recovery-divider"><i /></div>
+        <div className="recovery-result"><span>Potential recovery</span><i /><b /></div>
+      </div>;
+    case "tracker":
+      return <div className="intro-diagram tracker-scene">
+        <div className="tracker-lanes">{["Pending", "In progress", "Complete"].map(name => <span key={name}>{name}</span>)}</div>
+        <div className="tracker-ticket"><i /><i /><b /></div>
+      </div>;
+    case "reports":
+      return <div className="intro-diagram center-scene">
+        <div className="center-report"><b /><div><i /><i /><i /><i /></div></div>
+        <div className="center-formats"><span>PDF</span><span>Excel</span><span>CSV</span></div>
+      </div>;
+    case "upload":
+      return <div className="intro-diagram upload-scene">
+        <div className="upload-sheets"><i /><i /></div>
+        <div className="upload-tray" />
+        <div className="upload-check" />
+      </div>;
+  }
+
   if (page === "ai") return <div className="intro-diagram prediction-visual">
     <div className="prediction-inputs">{[0, 1, 2].map(index => <span key={index} />)}</div>
     <div className="prediction-links"><i /><i /><i /></div>

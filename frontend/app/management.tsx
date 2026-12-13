@@ -93,22 +93,27 @@ export function UploadWorkspace({ dataset, activate, restore }: {
   return <>
     <section className="panel section-head"><p>Use two source files with at least 90 calendar days of sales history. Your uploaded inventory is held in this workspace session.</p>
       {dataset && <button onClick={() => { restore(); setResult(undefined); }}>Restore demo dataset</button>}</section>
-    <form className="stack" onSubmit={submit}>
+    <form className="stack upload-form" onSubmit={submit}>
       <div className="charts upload-grid">
         <UploadSelector kind="sales" current={sales} select={value => { setSales(value); confirm(false); }} failed={setError} />
         <UploadSelector kind="inventory" current={inventory} select={value => { setInventory(value); confirm(false); }} failed={setError} />
       </div>
-      <section className="panel"><h2>Validation settings</h2><div className="toolbar">
-        {Object.entries(flags).map(([key, text]) => <label className="check" key={key}>
-          <input type="checkbox" checked={Boolean(settings[key])} onChange={event => setSettings(previous => ({ ...previous, [key]: event.target.checked }))} />{text}
-        </label>)}
-      </div><label className="check"><input type="checkbox" checked={confirmed}
-        onChange={event => confirm(event.target.checked)} />I verified the column mappings and date settings.</label>
+      <section className="panel upload-validation" aria-labelledby="upload-validation-title">
+        <h2 id="upload-validation-title">Validation settings</h2>
+        <div className="upload-validation-options">
+          {Object.entries(flags).map(([key, text]) => <label className="check" key={key}>
+            <input type="checkbox" checked={Boolean(settings[key])} onChange={event => setSettings(previous => ({ ...previous, [key]: event.target.checked }))} />{text}
+          </label>)}
+        </div>
+        <label className="check upload-confirm"><input type="checkbox" checked={confirmed}
+          onChange={event => confirm(event.target.checked)} />I verified the column mappings and date settings.</label>
+      </section>
+      <div className="upload-submit">
+        {error && <p className="upload-error" role="alert">{error}</p>}
         <button className="primary" disabled={!sales || !inventory || !confirmed || pending} type="submit">
           {pending ? "Validating and analyzing…" : "Analyze uploaded inventory"}
         </button>
-        {error && <p role="alert">{error}</p>}
-      </section>
+      </div>
     </form>
     {result && <section className="panel"><h2>Custom dataset activated</h2><Metrics values={result.summary} />
       <details><summary>Validation details</summary><Table rows={[Object.fromEntries(Object.entries(result.validation).filter(([key]) => key !== "warnings")) as Row]} />

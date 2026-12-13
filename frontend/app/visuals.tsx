@@ -1,15 +1,15 @@
 "use client";
 
-import { useContext, createContext, memo, useEffect, useRef, useState } from "react";
+import { useContext, createContext, memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import { animate, motion, useMotionValue } from "motion/react";
 import type { EChartsOption } from "echarts";
 import { init, use, type ECharts } from "echarts/core";
-import { BarChart, GaugeChart, HeatmapChart, PieChart, SankeyChart, TreemapChart } from "echarts/charts";
+import { BarChart, HeatmapChart, PieChart, SankeyChart, TreemapChart } from "echarts/charts";
 import { AriaComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent } from "echarts/components";
 import { CanvasRenderer, SVGRenderer } from "echarts/renderers";
 import { amount, label, type Row } from "./inventory";
 
-use([BarChart, GaugeChart, HeatmapChart, PieChart, SankeyChart, TreemapChart,
+use([BarChart, HeatmapChart, PieChart, SankeyChart, TreemapChart,
   AriaComponent, GridComponent, LegendComponent, TooltipComponent, VisualMapComponent, CanvasRenderer, SVGRenderer]);
 
 export const Appearance = createContext({ accent: "#6355cf", dark: false, width: 24, reduced: false });
@@ -71,6 +71,26 @@ export function Chart({ title, option, renderer = "canvas", height, labels }: {
     {labels && <div className="chart-columns" aria-hidden="true"><span>{labels[0]}</span><span>{labels[1]}</span></div>}
     <div className="chart-stage">
       <div className="chart" style={height === undefined ? undefined : { height }} ref={element} role="img" aria-label={title} />
+    </div>
+  </section>;
+}
+
+export function InventoryRiskGauge({ value }: { value: number }) {
+  const score = Math.max(0, Math.min(100, Math.round(value)));
+  const valid = Number.isFinite(score);
+  const reveal = useRevealOnScreen<HTMLElement>();
+
+  return <section className="panel chart-card risk-gauge-card" ref={reveal.element}
+    data-gauge-reveal={reveal.entered || undefined}>
+    <h2 id="average-risk-title">Average inventory risk score</h2>
+    <div className="risk-gauge" role={valid ? "meter" : undefined} aria-labelledby="average-risk-title"
+      aria-valuemin={valid ? 0 : undefined} aria-valuemax={valid ? 100 : undefined}
+      aria-valuenow={valid ? score : undefined} style={{ "--risk-angle": `${valid ? score * 1.8 : 0}deg` } as CSSProperties}>
+      <div className="risk-gauge-arc" aria-hidden="true">
+        {valid && <><i className="risk-gauge-fill" /><i className="risk-gauge-needle" /></>}
+      </div>
+      <div className="risk-gauge-ticks" aria-hidden="true"><span>0</span><span>100</span></div>
+      <p className="risk-gauge-value" aria-hidden={valid || undefined}>{valid ? <><strong>{score}</strong><span> / 100</span></> : "No score available"}</p>
     </div>
   </section>;
 }
