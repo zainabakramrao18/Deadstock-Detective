@@ -329,3 +329,32 @@ def apply_premium_theme():
     @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
     </style>
     """, unsafe_allow_html=True)
+
+    import plotly.io as pio
+    import plotly.graph_objects as go
+    pio.templates["deadstock"] = go.layout.Template(
+        layout=go.Layout(
+            paper_bgcolor="#111B2D", plot_bgcolor="#111B2D",
+            font=dict(family="Arial, sans-serif", color="#DCE7F5", size=13),
+            title=dict(font=dict(size=17, color="#F8FAFC"), x=0.03),
+            colorway=["#2DD4BF", "#818CF8", "#38BDF8", "#FBBF24", "#FB7185", "#A78BFA"],
+            hoverlabel=dict(bgcolor="#1E293B", font_color="#F8FAFC"),
+            xaxis=dict(gridcolor="#263449", zerolinecolor="#475569", automargin=True),
+            yaxis=dict(gridcolor="#263449", zerolinecolor="#475569", automargin=True),
+            legend=dict(bgcolor="rgba(0,0,0,0)"),
+            margin=dict(l=24,r=24,t=60,b=32), bargap=0.24
+        ),
+        data=dict(bar=[go.Bar(marker=dict(line=dict(width=0)))],
+                  scatter=[go.Scatter(line=dict(width=3), marker=dict(size=7))],
+                  pie=[go.Pie(marker=dict(line=dict(color="#111B2D",width=2)))])
+    )
+    pio.templates.default = "deadstock"
+    st.markdown("""
+    <style>
+    [data-testid="stPlotlyChart"] { padding: 12px; transition: border-color .2s; }
+    [data-testid="stPlotlyChart"]:hover { border-color: #64748B; }
+    [data-testid="stSidebar"] [role="radiogroup"] label:hover { background: #23334C; }
+    .stButton > button:hover, .stDownloadButton > button:hover { box-shadow: 0 0 16px #14B8A633; }
+    :focus-visible { outline: 2px solid #5EEAD4 !important; outline-offset: 2px; }
+    </style>
+    """, unsafe_allow_html=True)
