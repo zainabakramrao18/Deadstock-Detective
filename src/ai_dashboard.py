@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def chart(fig):
         margin=dict(l=20, r=20, t=55, b=20)
     )
 
-    st.plotly_chart(
+    render_chart(
         fig,
         use_container_width=True
     )
@@ -197,7 +198,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             color_discrete_sequence=[
                 "#64748B",
                 "#3B82F6",
-                "#14B8A6",
+                "#16847B",
                 "#A855F7"
             ]
         )
@@ -296,7 +297,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             title="Performance Comparison",
             color_discrete_sequence=[
                 "#64748B",
-                "#14B8A6"
+                "#16847B"
             ]
         )
 
@@ -349,7 +350,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
                 "Actual Active",
                 "Actual Inactive"
             ],
-            color_continuous_scale="Teal",
+            color_continuous_scale="Blues",
             title=f"{choice} Confusion Matrix"
         )
 
@@ -416,7 +417,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             fig.add_vline(
                 x=threshold,
                 line_dash="dash",
-                line_color="#14B8A6",
+                line_color="#16847B",
                 annotation_text="Selected Threshold"
             )
 
@@ -473,7 +474,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
                 x="recall",
                 y="precision",
                 title="Validation Precision-Recall Curve",
-                color_discrete_sequence=["#14B8A6"]
+                color_discrete_sequence=["#16847B"]
             )
 
             fig.update_xaxes(tickformat=".0%")
@@ -515,7 +516,7 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
                 error_x="std",
                 orientation="h",
                 title="Global Permutation Feature Importance",
-                color_discrete_sequence=["#14B8A6"]
+                color_discrete_sequence=["#16847B"]
             )
 
             fig.update_layout(height=550)
@@ -761,13 +762,13 @@ def show_ai_dashboard(df, metrics, custom_mode=False):
             x="ml_inactivity_probability",
             nbins=30,
             title="Current Inventory Inactivity Scores",
-            color_discrete_sequence=["#14B8A6"]
+            color_discrete_sequence=["#16847B"]
         )
 
         fig.add_vline(
             x=cutoff,
             line_dash="dash",
-            line_color="#EF4444",
+            line_color="#B94E59",
             annotation_text="Selected Threshold"
         )
 
