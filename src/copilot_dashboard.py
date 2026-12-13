@@ -1,14 +1,12 @@
 
 import hashlib
-import os
 
 import pandas as pd
 import streamlit as st
 
 from src.ai_copilot import (
     build_business_context,
-    answer_local,
-    answer_gemini
+    answer_local
 )
 
 
@@ -100,72 +98,7 @@ def show_copilot_dashboard(df):
     # ASSISTANT CONFIGURATION
     # ==========================================
 
-    with st.expander(
-        "Copilot Configuration",
-        expanded=True
-    ):
-
-        mode = st.radio(
-            "Intelligence Mode",
-            [
-                "Local Intelligence",
-                "Gemini AI"
-            ],
-            horizontal=True,
-            key="copilot_mode"
-        )
-
-        api_key = ""
-        model_name = "gemini-2.5-flash"
-        consent = False
-
-        if mode == "Gemini AI":
-
-            api_key = st.text_input(
-                "Gemini API Key",
-                type="password",
-                key="copilot_api_key"
-            )
-
-            # A key set on the server is used without being shown to visitors.
-            api_key = api_key or os.getenv("GEMINI_API_KEY", "")
-
-            model_name = st.text_input(
-                "Gemini Model",
-                value="gemini-2.5-flash",
-                key="copilot_model"
-            )
-
-            st.markdown(
-                "[Get a Gemini API key]"
-                "(https://aistudio.google.com/apikey)"
-            )
-
-            st.warning(
-                "Gemini mode sends calculated "
-                "inventory summaries, selected "
-                "product/store IDs, your question "
-                "and recent conversation to Google."
-            )
-
-            consent = st.checkbox(
-                "I authorize sending this inventory "
-                "context to Gemini.",
-                key="copilot_consent"
-            )
-
-        else:
-
-            st.success(
-                "Local Intelligence Active — "
-                "No API key required."
-            )
-
-            st.caption(
-                "Answers are generated using "
-                "actual inventory calculations "
-                "and supported question categories."
-            )
+    st.caption("Local Intelligence • No API key required. Answers use inventory calculations and supported question categories.")
 
     # ==========================================
     # SUGGESTED QUESTIONS
@@ -256,12 +189,6 @@ def show_copilot_dashboard(df):
 
     if question:
 
-        history = list(
-            st.session_state[
-                "copilot_messages"
-            ]
-        )
-
         st.session_state[
             "copilot_messages"
         ].append({
@@ -281,57 +208,7 @@ def show_copilot_dashboard(df):
 
                 try:
 
-                    if (
-                        mode == "Gemini AI"
-                        and api_key
-                        and consent
-                    ):
-
-                        try:
-
-                            response = answer_gemini(
-                                question,
-                                context,
-                                api_key,
-                                model_name,
-                                history
-                            )
-
-                            response = (
-                                "**Gemini AI response**\n\n"
-                                + response
-                            )
-
-                        except Exception:
-
-                            response = (
-                                "**Gemini unavailable. "
-                                "Local fallback active.**"
-                                "\n\n"
-                                + answer_local(
-                                    question,
-                                    df,
-                                    context
-                                )
-                            )
-
-                    else:
-
-                        response = answer_local(
-                            question,
-                            df,
-                            context
-                        )
-
-                        if mode == "Gemini AI":
-
-                            response = (
-                                "**Local fallback:** "
-                                "Gemini requires an API "
-                                "key and authorization."
-                                "\n\n"
-                                + response
-                            )
+                    response = answer_local(question, df, context)
 
                 except Exception as error:
 
