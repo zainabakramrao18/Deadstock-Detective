@@ -272,7 +272,8 @@ export function Modules({ page, base, risks, target, onTrack }: {
     {methodology[page] && <p className="methodology">{methodology[page]}</p>}
     <ResourceState pending={pending} error={error} retry={retry} />
     {data && <>
-      <Metrics values={data.summary} keys={page === "overview"
+      <Metrics values={data.summary} pkrKeys={page === "overview" ? ["total_inventory_value", "capital_at_risk"] : undefined}
+        keys={page === "overview"
         ? ["total_inventory_value", "capital_at_risk", "risk_percentage", "total_products", "total_stores", "total_units", "average_risk_score", "dead_stock_records"]
         : page === "recovery" ? ["revenue", "gross_profit", "capital_released", "remaining_capital", "units_sold", "remaining_units", "discounted_price", "break_even_discount"] : undefined} />
       {data.item && <section className="panel"><h2>{show(data.item.product_name)}</h2>

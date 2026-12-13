@@ -168,7 +168,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
   return <span ref={text}>{amount(value)}{suffix}</span>;
 }
 
-export function Metrics({ values, keys }: { values?: Row; keys?: string[] }) {
+export function Metrics({ values, keys, pkrKeys }: { values?: Row; keys?: string[]; pkrKeys?: string[] }) {
   const { reduced } = useContext(Appearance);
   if (!values) return null;
   return <div className="metrics">{(keys ?? Object.keys(values).slice(0, 8)).map((key, index) => {
@@ -179,7 +179,10 @@ export function Metrics({ values, keys }: { values?: Row; keys?: string[] }) {
     return <motion.section className="panel metric" key={key} initial={reduced ? false : { opacity: 0, y: 10, scale: .985 }}
       animate={{ opacity: 1, y: 0, scale: 1 }} transition={{ duration: reduced ? 0 : .36, delay: reduced ? 0 : index * .045, ease: "easeOut" }}>
       <span>{label(key)}</span>
-      <strong>{typeof value === "number" ? <Counter value={value} suffix={unit} /> : value ?? "—"}</strong>
+      <strong>{typeof value === "number" ? <>
+        {pkrKeys?.includes(key) && <><span className="metric-currency">PKR</span>{" "}</>}
+        <Counter value={value} suffix={unit} />
+      </> : value ?? "—"}</strong>
     </motion.section>;
   })}</div>;
 }

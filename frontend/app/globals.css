@@ -43,6 +43,8 @@ h2 { font-size: 17px; margin: 0 0 10px; letter-spacing: -.015em; }
 .metric { min-width: 0; }
 .metric strong { margin: 8px 0 0; font-size: clamp(17px, 2.1vw, 29px); overflow-wrap: anywhere; }
 .metric strong span { color: var(--ink); font-size: inherit; }
+.metric strong .metric-currency, .metric strong .metric-currency + span { display: inline; }
+.metric strong .metric-currency { font-size: .68em; }
 .charts { margin: 0; grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr); }
 .chart-card { min-width: 0; }
 .chart { height: clamp(260px, 36vh, 360px); }
@@ -88,7 +90,6 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
 .message ul { list-style: disc; padding-left: 17px; }
 .message h3 { margin-bottom: 4px; } .message table { font-size: 11px; }
 .suggestions { display: grid; gap: 5px; justify-items: start; }
-.login-panel { max-width: 500px; margin: 7vh auto; display: grid; align-items: start; justify-items: start; gap: 12px; padding: 28px; }
 .skip-link { position: fixed; top: -200px; left: 8px; z-index: 30; background: var(--surface); padding: 10px; }
 .skip-link:focus { top: 8px; }
 .reduced *, .reduced *::before, .reduced *::after { animation: none !important; transition: none !important; }
@@ -101,7 +102,6 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
   .global-filters .field { max-width: 130px; }
 }
 @media (max-width: 500px) {
-  .account-button { font-size: 11px; padding: 7px; } .account-button svg { display: none; }
   .search { padding: 8px; } .search input { font-size: 13px; } header { gap: 5px; }
   .panel { padding: 13px; } .chart { height: 280px; } .global-filters { gap: 7px; }
   .global-filters .field { max-width: 108px; }

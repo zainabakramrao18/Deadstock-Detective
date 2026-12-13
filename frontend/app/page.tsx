@@ -6,7 +6,7 @@ import { DashboardIntro } from "./dashboard-intro";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import {
   ArrowLeftRight, Bell, Brain, ChartNoAxesCombined, ClipboardList, FileText, LayoutDashboard,
-  Layers, LogIn, Menu, MessageCircle, Moon, PackageSearch, Search, Send, Settings, ShieldAlert, Sun, Upload, X,
+  Layers, Menu, MessageCircle, Moon, PackageSearch, Search, Send, Settings, ShieldAlert, Sun, Upload, X,
 } from "lucide-react";
 import Markdown from "react-markdown";
 import remarkGfm from "remark-gfm";
@@ -125,25 +125,6 @@ function Copilot({ open, onClose, base, reduced }: { open: boolean; onClose: () 
   </motion.section>}</AnimatePresence>;
 }
 
-function Login({ dismiss }: { dismiss: () => void }) {
-  const [error, setError] = useState("");
-  const [busy, setBusy] = useState(false);
-  async function signIn() {
-    if (!supabase) return;
-    setBusy(true); setError("");
-    const result = await supabase.auth.signInWithOAuth({
-      provider: "google", options: { redirectTo: window.location.origin + "/" },
-    });
-    if (result.error) { setError(result.error.message); setBusy(false); }
-  }
-  return <section className="panel login-panel"><PackageSearch size={36} /><h1>Connect your account</h1>
-    <p>Sign in to save action history and preferences to your account.</p>
-    {supabase ? <button className="primary" onClick={() => void signIn()} disabled={busy}>{busy ? "Opening Google…" : "Continue with Google"}</button>
-      : <p role="status">Google sign-in is awaiting workspace configuration.</p>}
-    {error && <p role="alert">{error}</p>}<button onClick={dismiss}>Continue as guest</button>
-  </section>;
-}
-
 export default function Home() {
   const [page, setPage] = useState<Page>("overview");
   const [target, setTarget] = useState<Row | null>(null);
@@ -153,7 +134,7 @@ export default function Home() {
   const [preferenceReady, setPreferenceReady] = useState(false);
   const [prefSync, setPrefSync] = useState<string | null>(null);
   const [nav, setNav] = useState(true);
-  const [panel, setPanel] = useState<"" | "settings" | "alerts" | "account" | "login">("");
+  const [panel, setPanel] = useState<"" | "settings" | "alerts">("");
   const [chat, setChat] = useState(false);
   const [dataset, setDataset] = useState({ token: "", key: "demo", name: "Demo inventory" });
   const [filters, setFilters] = useState({ store: "", division: "", category: "" });
@@ -221,12 +202,6 @@ export default function Home() {
     const signature = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, "0")).join("");
     setDataset({ token: result.dataset, key: signature, name }); setFilters({ store: "", division: "", category: "" }); setDraft(null);
   }
-  async function logout() {
-    setAuthError("");
-    const result = await supabase?.auth.signOut();
-    if (result?.error) { setAuthError(result.error.message); return; }
-    clearDataset(); setPanel(""); setChat(false);
-  }
   const toggle = (name: typeof panel) => setPanel(panel === name ? "" : name);
   return <Appearance.Provider value={{ ...preference, reduced }}>
     <div className={"shell" + (preference.dark ? " dark" : "") + (!nav ? " collapsed" : "") + (reduced ? " reduced" : "")}
@@ -241,7 +216,6 @@ export default function Home() {
           <button className="icon-button" aria-label="Appearance" aria-expanded={panel === "settings"} onClick={() => toggle("settings")}><Settings size={18} /></button>
           <button className="icon-button theme-switch" aria-label="Toggle theme" onClick={() => setPreference({ ...preference, dark: !preference.dark })}>
             {preference.dark ? <Sun size={18} /> : <Moon size={18} />}</button>
-          <button className="account-button" onClick={() => toggle(user ? "account" : "login")}><LogIn size={16} />{user ? "Account" : "Connect Account"}</button>
         </header>
         {panel === "settings" && <section className="panel toolbar settings header-panel"><h2>Appearance</h2>
           <div className="button-row">{accents.map(([name, color]) => <button className="swatch" aria-label={name} aria-pressed={preference.accent === color}
@@ -258,32 +232,28 @@ export default function Home() {
           <ul>{alerts.data?.rows?.map((row, index) => <li key={index}>
             <button onClick={() => navigate("warnings", row)}>{row.severity} · {row.alert_type} · {row.product_id}</button>
           </li>)}</ul>{alerts.data && !alerts.data.rows?.length && <p>No alerts in this selection.</p>}</section>}
-        {panel === "account" && <section className="panel section-head header-panel"><div><h2>Account</h2><p>{user?.email}</p></div>
-          <button onClick={() => void logout()}>Log out</button></section>}
         {authError && <p className="panel" role="alert">{authError}</p>}
-        {panel === "login" ? <Login dismiss={() => setPanel("")} /> : <>
-          <div className="workspace-heading">
-            <div><p className="dataset"><span />{dataset.name}{options.data?.analysis_date && <> · {options.data.analysis_date}</>}</p><h1 key={page} className="workspace-title">{pages[page]}</h1></div>
-            {page !== "upload" && <div className="global-filters" aria-label="Workspace filters">
-              <Pick name="Division" value={filters.division} options={options.data?.divisions ?? []} all="All divisions"
-                onChange={division => setFilters({ ...filters, division })} />
-              <Pick name="Store" value={filters.store} options={options.data?.stores ?? []} all="All stores" onChange={store => setFilters({ ...filters, store })} />
-              <Pick name="Category" value={filters.category} options={options.data?.categories ?? []} all="All categories"
-                onChange={category => setFilters({ ...filters, category })} />
-              {Object.values(filters).some(Boolean) && <button onClick={() => setFilters({ store: "", division: "", category: "" })}>Clear filters</button>}
-            </div>}
-          </div>
-          {options.error && <p className="methodology" role="alert">{options.error} <button onClick={options.retry}>Retry filters</button></p>}
-          <motion.div className="stack" data-dashboard={page} key={page + "/" + (page === "upload" ? "source-files" : dataset.key) + "/" + targetKey} initial={reduced ? false : { opacity: .65, y: page === "overview" ? 0 : 5 }}
-            animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .22 }}>
-            {page === "overview" ? <WarehouseHero reduced={reduced} onInvestigate={() => navigate("risk")} />
-              : <DashboardIntro page={page} reduced={reduced} />}
-            {page === "upload" ? <UploadWorkspace dataset={dataset.token} activate={(result, name) => void activate(result, name)} restore={clearDataset} />
-              : page === "reports" ? <Reports base={base} actions={actionStore.actions} />
-              : page === "tracker" ? <Tracker key={user?.id ?? "guest"} storage={actionStore} signedIn={Boolean(user)} draft={draft} />
-              : <Modules page={page} base={base} risks={options.data?.risk ?? []} target={target} onTrack={row => { setDraft(row); navigate("tracker"); }} />}
-          </motion.div>
-        </>}
+        <div className="workspace-heading">
+          <div><p className="dataset"><span />{dataset.name}{options.data?.analysis_date && <> · {options.data.analysis_date}</>}</p><h1 key={page} className="workspace-title">{pages[page]}</h1></div>
+          {page !== "upload" && <div className="global-filters" aria-label="Workspace filters">
+            <Pick name="Division" value={filters.division} options={options.data?.divisions ?? []} all="All divisions"
+              onChange={division => setFilters({ ...filters, division })} />
+            <Pick name="Store" value={filters.store} options={options.data?.stores ?? []} all="All stores" onChange={store => setFilters({ ...filters, store })} />
+            <Pick name="Category" value={filters.category} options={options.data?.categories ?? []} all="All categories"
+              onChange={category => setFilters({ ...filters, category })} />
+            {Object.values(filters).some(Boolean) && <button onClick={() => setFilters({ store: "", division: "", category: "" })}>Clear filters</button>}
+          </div>}
+        </div>
+        {options.error && <p className="methodology" role="alert">{options.error} <button onClick={options.retry}>Retry filters</button></p>}
+        <motion.div className="stack" data-dashboard={page} key={page + "/" + (page === "upload" ? "source-files" : dataset.key) + "/" + targetKey} initial={reduced ? false : { opacity: .65, y: page === "overview" ? 0 : 5 }}
+          animate={{ opacity: 1, y: 0 }} transition={{ duration: reduced ? 0 : .22 }}>
+          {page === "overview" ? <WarehouseHero reduced={reduced} onInvestigate={() => navigate("risk")} />
+            : <DashboardIntro page={page} reduced={reduced} />}
+          {page === "upload" ? <UploadWorkspace dataset={dataset.token} activate={(result, name) => void activate(result, name)} restore={clearDataset} />
+            : page === "reports" ? <Reports base={base} actions={actionStore.actions} />
+            : page === "tracker" ? <Tracker key={user?.id ?? "guest"} storage={actionStore} signedIn={Boolean(user)} draft={draft} />
+            : <Modules page={page} base={base} risks={options.data?.risk ?? []} target={target} onTrack={row => { setDraft(row); navigate("tracker"); }} />}
+        </motion.div>
         <footer>Monetary amounts use source-dataset units. {dataset.token ? "Custom inventory session" : "Historical demo dataset"}</footer>
       </main>
       <button className="chat" aria-label={chat ? "Hide inventory assistant" : "Open inventory assistant"} aria-expanded={chat}
