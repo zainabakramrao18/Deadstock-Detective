@@ -21,6 +21,7 @@ from src.tracker_dashboard import show_tracker_dashboard
 from src.report_dashboard import show_report_dashboard
 from src.upload_dashboard import show_universal_upload
 from src.ui_theme import apply_premium_theme
+from src.scenario_dashboard import show_scenario_dashboard
 
 
 # ==================================================
@@ -105,12 +106,14 @@ def show_table(data):
 def show_chart(fig):
 
     fig.update_layout(
-        margin=dict(l=20, r=20, t=55, b=20)
+        template="deadstock",
+        margin=dict(l=24, r=24, t=60, b=32)
     )
 
     st.plotly_chart(
         fig,
-        use_container_width=True
+        use_container_width=True,
+        theme=None
     )
 
 
@@ -293,6 +296,8 @@ PAGES = [
     "Action Center",
 
     "Recovery Lab",
+
+    "What-If Studio",
 
     "Markdown Optimizer",
 
@@ -1388,6 +1393,11 @@ elif page == "Recovery Lab":
 # ==================================================
 # PAGE 10: MARKDOWN OPTIMIZER
 # ==================================================
+
+elif page == "What-If Studio":
+
+    show_scenario_dashboard(filtered)
+
 
 elif page == "Markdown Optimizer":
 
