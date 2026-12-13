@@ -8,6 +8,7 @@ import json
 import sys
 from pathlib import Path
 from typing import Literal
+from zipfile import BadZipFile, ZipFile
 
 import numpy as np
 import pandas as pd
@@ -65,6 +66,8 @@ class Query(BaseModel):
     product_store: str = Field(default="", max_length=200)
     group: str = Field(default="", max_length=200)
     destination: str = Field(default="", max_length=200)
+    alert_type: str = Field(default="", max_length=200)
+    min_risk: int = Field(default=0, ge=0, le=100)
     sort: str = Field(default="", max_length=100)
     descending: bool = True
     page: int = Field(default=0, ge=0)
@@ -92,6 +95,7 @@ class Query(BaseModel):
     uplift: float = Field(default=0, ge=0, le=500)
     company: str = Field(default="Retail Inventory Analysis", max_length=150)
     include_model: bool = True
+    include_inventory: bool = False
     tracked_actions: list[dict] = Field(default_factory=list, max_length=2000)
     question: str = Field(default="", max_length=500)
 
@@ -117,6 +121,12 @@ def records(frame):
 
 
 def native(value):
+    if isinstance(value, pd.DataFrame):
+        return records(value)
+    if isinstance(value, pd.Timestamp):
+        return value.isoformat()
+    if value is pd.NA or value is pd.NaT:
+        return None
     if isinstance(value, dict):
         return {key: native(item) for key, item in value.items()}
     if isinstance(value, (list, tuple, np.ndarray)):
@@ -151,7 +161,7 @@ def dataset(token):
         if len(raw) > MAX_CSV:
             raise ValueError
         template = demo()
-        frame = pd.read_csv(BytesIO(raw), low_memory=False)
+        frame = pd.read_csv(BytesIO(raw), low_memory=False, dtype={"product_id": str, "store_id": str, "target_store": str})
         required = set(template) - {"ml_prediction_aggressive", "ml_prediction_balanced",
                                     "ml_prediction_conservative"}
         if not required.issubset(frame.columns) or frame.empty or len(frame) > 50_000:
@@ -208,7 +218,7 @@ def report(frame, q):
     elif q.download == "xlsx":
         blob = generate_excel_report(frame, tracked_actions=actions,
                                      model_metrics=metadata("model_metrics.json") if q.include_model else None,
-                                     include_complete_inventory=False)
+                                     include_complete_inventory=q.include_inventory)
         extension, media = "xlsx", "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
     else:
         return response({"summary": calculate_financial_summary(frame)})
@@ -288,9 +298,12 @@ def analysis(frame, q):
     elif q.module == "warnings":
         rows = generate_alerts(frame, q.alert_ai, q.decline, q.coverage, q.stockout_days, q.exposure)
         options = available(rows, "severity")
+        types = available(rows, "alert_type")
+        if q.alert_type:
+            rows = rows[rows.alert_type == q.alert_type]
         if q.group:
             rows = rows[rows.severity == q.group]
-        payload = {"summary": calculate_warning_summary(rows), "groups": options,
+        payload = {"summary": calculate_warning_summary(rows), "groups": options, "alert_types": types,
                    "chart": grouped(rows, "alert_type", "capital_at_risk")}
     elif q.module == "transfers":
         rows = frame[frame.suggested_transfer_units > 0]
@@ -363,8 +376,10 @@ def module(q: Query):
         return response({"answer": result, "method": "Local rules"})
     if q.module not in {"overview", "reports", "scenarios"}:
         frame = search(frame, q.search)
-    if q.module == "risk" and q.group:
-        frame = frame[frame.risk_category == q.group]
+    if q.module == "risk":
+        frame = frame[frame.risk_score >= q.min_risk]
+        if q.group:
+            frame = frame[frame.risk_category == q.group]
     if q.product:
         frame = frame[frame.product_id.astype(str) == q.product]
     if q.product_store:
@@ -392,6 +407,9 @@ def read_table(upload, sheet):
     if filename.endswith(".csv"):
         return pd.read_csv(BytesIO(raw), low_memory=False), []
     if filename.endswith(".xlsx"):
+        with ZipFile(BytesIO(raw)) as archive:
+            if sum(member.file_size for member in archive.infolist()) > MAX_CSV:
+                raise ValueError("The workbook exceeds the expanded size limit.")
         with pd.ExcelFile(BytesIO(raw), engine="openpyxl") as workbook:
             return workbook.parse(sheet if sheet else 0), workbook.sheet_names
     raise ValueError("Select a CSV or XLSX file.")
@@ -406,7 +424,7 @@ def inspect_upload(file: UploadFile, kind: Literal["sales", "inventory"] = Form(
         return response({"columns": list(map(str, frame.columns)), "sheets": sheets,
                          "mapping": mapping, "details": records(details),
                          "quality": assess_data_quality(frame)})
-    except (ValueError, OSError, KeyError) as exc:
+    except (ValueError, OSError, KeyError, BadZipFile) as exc:
         raise HTTPException(422, str(exc)) from exc
 
 
@@ -428,5 +446,5 @@ def upload(sales: UploadFile, inventory: UploadFile, options: str = Form(max_len
             raise ValueError("The processed inventory exceeds the current workspace size limit.")
         return response({"dataset": token, "summary": calculate_financial_summary(frame),
                          "validation": prepared["validation"], "notes": prepared["standardization_notes"]})
-    except (ValueError, OSError, KeyError, TypeError) as exc:
+    except (ValueError, OSError, KeyError, TypeError, BadZipFile) as exc:
         raise HTTPException(422, str(exc)) from exc

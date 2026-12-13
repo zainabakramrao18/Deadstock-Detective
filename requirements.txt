@@ -6,6 +6,5 @@ scikit-learn==1.10.0
 pyarrow
 openpyxl
 joblib
-google-genai
 reportlab
 pytest

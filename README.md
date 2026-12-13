@@ -52,7 +52,6 @@ in a unified business intelligence platform.
 - Random Forest
 - Plotly
 - SQLite
-- Google Gemini API (optional)
 - ReportLab
 - OpenPyXL
 - Joblib
@@ -173,10 +172,8 @@ repository for attribution and licensing information.
 
 - Uploaded analysis is session-specific.
 - Demo data is not overwritten by customer uploads.
-- Gemini integration is optional.
 - API keys must not be committed to GitHub.
 - Operational action records are stored locally.
-- External AI processing requires user consent.
 
 ## Limitations
 
@@ -205,3 +202,7 @@ repository for attribution and licensing information.
 Transform reactive inventory management into
 proactive, explainable and financially informed
 business decision-making.
+
+## Modern Vercel workspace
+
+See the [migration checklist and setup](docs/modern-workspace.md) for the Next.js dashboard and Python API.
