@@ -20,9 +20,9 @@ from src.markdown_dashboard import show_markdown_dashboard
 from src.tracker_dashboard import show_tracker_dashboard
 from src.report_dashboard import show_report_dashboard
 from src.upload_dashboard import show_universal_upload
-from src.ui_theme import apply_premium_theme, show_command_center_banner, render_chart
+from src.ui_theme import apply_premium_theme, show_command_center_banner, render_chart, ACCENTS
 from src.scenario_dashboard import show_scenario_dashboard
-from src.auth import require_login, show_account, scoped_dataset_id
+from src.auth import require_login, auth_configured, scoped_dataset_id
 
 
 # ==================================================
@@ -267,8 +267,7 @@ dataset_id = scoped_dataset_id(dataset_id)
 # ==================================================
 
 st.sidebar.title("◈ DeadStock")
-st.sidebar.toggle("Dark mode", key="dark_mode")
-show_account()
+st.sidebar.caption("Inventory scope and dataset settings")
 
 if custom_mode:
 
@@ -303,6 +302,42 @@ def open_section():
 st.session_state["nav_group"] = next(
     name for name, pages in PAGE_GROUPS.items() if current_navigation in pages
 )
+
+with st.container(key="enterprise_header"):
+    brand, search, appearance, account = st.columns([2, 3, 1.4, 1.7], vertical_alignment="center")
+    with brand:
+        st.markdown("**◈ DeadStock Detective**")
+        st.caption("Inventory intelligence")
+    with search:
+        query = st.text_input("Global search", placeholder="Search products, stores or dashboards", key="global_search", label_visibility="collapsed").strip()
+    with appearance:
+        with st.popover("Appearance", use_container_width=True):
+            st.toggle("Dark mode", key="dark_mode")
+            st.selectbox("Accent color", list(ACCENTS), key="accent_palette")
+    with account:
+        if auth_configured() and st.user.is_logged_in:
+            with st.popover("Account", use_container_width=True):
+                st.write(st.user.get("email", "Google user"))
+                st.button("Log out", on_click=st.logout)
+        elif auth_configured():
+            st.button("Connect Google", on_click=st.login, use_container_width=True)
+        else:
+            with st.popover("Connect account", use_container_width=True):
+                st.info("Google sign-in requires the administrator to configure Streamlit authentication secrets.")
+    if query:
+        matching_pages = [p for p in PAGES if query.casefold() in p.casefold()]
+        for match in matching_pages:
+            st.button(match, key="search_page_"+match, on_click=lambda p=match: st.session_state.update(navigation=p))
+        mask = pd.Series(False, index=df.index)
+        for column in ("product_id", "product_name", "store_id"):
+            mask |= df[column].astype(str).str.contains(query, case=False, regex=False, na=False)
+        matches = df.loc[mask, ["product_id", "product_name", "store_id", "risk_category"]]
+        st.caption(f"{len(matches):,} matching inventory records in the active dataset")
+        if not matches.empty:
+            show_table(matches.head(10))
+
+current_navigation = st.session_state.get("navigation", PAGES[0])
+st.session_state["nav_group"] = next(name for name, pages in PAGE_GROUPS.items() if current_navigation in pages)
 
 with st.container(key="top_navigation"):
     st.segmented_control("Section", list(PAGE_GROUPS), key="nav_group",
