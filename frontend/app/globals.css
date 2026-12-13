@@ -183,50 +183,55 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
 }
 
 /* Executive Overview warehouse */
+.warehouse-track {
+  --warehouse-height: clamp(520px, 84svh, 900px);
+  --warehouse-travel: clamp(250px, 52svh, 570px);
+  height: calc(var(--warehouse-height) + var(--warehouse-travel));
+  min-width: 0;
+}
 .warehouse-hero {
-  position: relative;
+  position: sticky;
+  top: 12px;
   isolation: isolate;
   display: grid;
-  grid-template-columns: minmax(0, .85fr) minmax(0, 1.35fr);
-  align-items: stretch;
-  min-height: clamp(345px, 34vw, 460px);
-  margin-bottom: 6px;
+  align-items: center;
+  height: var(--warehouse-height);
   overflow: hidden;
   border: 1px solid #2a4b5b;
   border-radius: 18px;
-  background: radial-gradient(ellipse at 78% 59%, #194f60 0%, #0e283e 40%, #081524 75%);
+  background: radial-gradient(ellipse at 67% 56%, #19526a 0%, #0b253b 49%, #061220 88%);
   color: #f4fcfc;
   box-shadow: 0 16px 40px #05172932;
 }
 .warehouse-copy {
   position: relative;
   z-index: 1;
-  align-self: center;
-  padding: 34px 0 34px clamp(24px, 4.5vw, 64px);
+  width: min(40%, 500px);
+  padding: 24px 0 24px clamp(26px, 4.4vw, 68px);
 }
 .warehouse-copy h2 {
-  max-width: 15ch;
+  max-width: 14ch;
   margin: 0;
-  font-size: clamp(35px, 4.5vw, 69px);
+  font-size: clamp(38px, 4.9vw, 78px);
   font-weight: 760;
   line-height: .99;
-  letter-spacing: -.055em;
+  letter-spacing: -.052em;
   color: #f4fcfc;
   text-wrap: balance;
 }
 .warehouse-copy p {
-  max-width: 35ch;
-  margin: 20px 0 23px;
-  color: #bed7e1;
+  max-width: 34ch;
+  margin: 19px 0 22px;
+  color: #d0e3ea;
   line-height: 1.55;
-  font-size: clamp(14px, 1.2vw, 16px);
+  font-size: clamp(14px, 1.2vw, 17px);
 }
 .warehouse-cta, .warehouse-motion {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 9px;
-  min-height: 43px;
+  min-height: 44px;
   border: 1px solid transparent;
   border-radius: 8px;
 }
@@ -241,46 +246,116 @@ summary { cursor: pointer; font-size: 14px; font-weight: 650; margin-bottom: 8px
   outline: 2px solid #f3ffcb;
   outline-offset: 4px;
 }
-.warehouse-scene { position: relative; min-width: 0; }
-.warehouse-scene canvas {
+.warehouse-scene {
+  position: absolute;
+  inset: 0 0 0 15%;
+  min-width: 0;
+  mask-image: linear-gradient(90deg, transparent, #000 17%);
+}
+.warehouse-scene canvas { display: block; width: 100%; height: 100%; }
+.warehouse-hero::after {
+  content: "";
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  mask-image: radial-gradient(ellipse 68% 69% at 51% 55%, black 48%, transparent 100%);
+  background: linear-gradient(90deg, #081524f2, #081524d1 24%, transparent 57%),
+    linear-gradient(0deg, #081524d9, transparent 22%);
+  pointer-events: none;
 }
-.warehouse-motion {
+.warehouse-controls {
   position: absolute;
   z-index: 1;
-  bottom: 14px;
-  right: 14px;
-  width: 43px;
+  left: clamp(26px, 4.4vw, 68px);
+  bottom: 20px;
+  right: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+.warehouse-scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #cfe5ea;
+  font-size: 13px;
+  font-weight: 650;
+}
+.warehouse-motion {
+  pointer-events: auto;
+  width: 44px;
+  margin-left: auto;
   border-color: #65888d;
   background: #0a1c2be8;
   color: #c8fdf1;
 }
 .warehouse-motion:hover { background: #234955; }
-.shell:not(.reduced) .warehouse-copy { animation: workspace-enter .5s var(--motion-ease) both; }
-.shell:not(.reduced) .stack:not([data-dashboard="overview"]) > .toolbar {
-  animation: workspace-enter .25s var(--motion-ease) both;
+.shell:not(.reduced) .warehouse-copy { animation: workspace-enter .48s var(--motion-ease) both; }
+.shell.reduced .warehouse-track { --warehouse-travel: 0px; --warehouse-height: clamp(430px, 62svh, 680px); }
+.shell.reduced .warehouse-hero { position: relative; top: auto; }
+@media (max-width: 780px) {
+  .warehouse-track { --warehouse-height: clamp(520px, 82svh, 740px); --warehouse-travel: clamp(220px, 43svh, 390px); }
+  .shell.reduced .warehouse-track { --warehouse-height: clamp(490px, 72svh, 620px); }
+  .warehouse-hero { align-items: start; top: 6px; }
+  .warehouse-copy { width: 100%; padding: 24px 22px 0; }
+  .warehouse-copy h2 { max-width: 17ch; font-size: clamp(34px, 7vw, 49px); }
+  .warehouse-copy p { margin: 10px 0 13px; }
+  .warehouse-scene { inset: 30% 0 0; mask-image: none; }
+  .warehouse-hero::after {
+    background: linear-gradient(180deg, #081524 20%, #08152470 38%, transparent 55%),
+      linear-gradient(0deg, #081524dd, transparent 19%);
+  }
+  .warehouse-controls { left: 22px; bottom: 11px; right: 11px; }
 }
-.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .table-scroll tbody tr {
+@media (max-height: 530px) and (orientation: landscape) {
+  .warehouse-track { --warehouse-height: 90svh; }
+  .warehouse-copy { align-self: center; padding-top: 0; padding-bottom: 18px; }
+  .warehouse-copy h2 { font-size: clamp(29px, 6.3vh, 40px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .warehouse-track { --warehouse-travel: 0px; --warehouse-height: clamp(430px, 62svh, 680px); }
+  .warehouse-hero { position: relative; top: auto; }
+  .warehouse-scroll, .warehouse-motion { display: none; }
+}
+
+/* Short, staggered motion away from Executive Overview */
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) > :is(.toolbar, .methodology, .panel:not(.detail)),
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .upload-card,
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .lane {
+  animation: module-reveal .26s var(--motion-ease) both;
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) > :is(.methodology, .panel:not(.detail)):nth-child(n+2),
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) :is(.upload-card, .lane):nth-child(2n) {
+  animation-delay: 34ms;
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) > :is(.methodology, .panel:not(.detail)):nth-child(n+3),
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .lane:nth-child(n+3) {
+  animation-delay: 65ms;
+}
+@keyframes module-reveal {
+  from { opacity: .58; translate: 0 6px; }
+  to { opacity: 1; translate: 0 0; }
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) :is(.file-field, .field :is(input, select)) {
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.stack:not([data-dashboard="overview"]) :is(.file-field:focus-within, .field :is(input, select):focus-visible) {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+.shell:not(.reduced) .stack:not([data-dashboard="overview"]) .table-scroll tbody :is(tr, td) {
   transition: background-color .17s ease;
 }
 @media (hover: hover) {
   .shell:not(.reduced) .warehouse-cta:hover { translate: 0 -2px; }
-  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) .chart-card {
+  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) :is(.chart-card, .lane, .upload-card) {
     transition: border-color .22s var(--motion-ease), box-shadow .22s var(--motion-ease);
   }
-  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) .chart-card:hover {
+  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) :is(.chart-card, .lane, .upload-card):hover {
     border-color: color-mix(in srgb, var(--accent) 32%, var(--line));
     box-shadow: 0 7px 20px color-mix(in srgb, var(--accent) 10%, transparent);
   }
-}
-@media (max-width: 700px) {
-  .warehouse-hero { grid-template-columns: minmax(0, 1fr); background: radial-gradient(ellipse at 50% 75%, #194f60, #081524 72%); }
-  .warehouse-copy { padding: 25px 22px 0; }
-  .warehouse-copy h2 { max-width: 16ch; font-size: clamp(33px, 7vw, 48px); }
-  .warehouse-copy p { margin: 13px 0 15px; }
-  .warehouse-scene { height: clamp(210px, 63vw, 320px); }
+  .shell:not(.reduced) .stack:not([data-dashboard="overview"]) .button-row button:not(:disabled):hover {
+    translate: 0 -2px;
+  }
 }
