@@ -1,3 +1,4 @@
+from src.ui_theme import render_chart
 
 from pathlib import Path
 import json
@@ -22,10 +23,10 @@ MODEL_DIR = BASE_DIR / "models"
 
 STATUS_COLORS = {
     "No Historical Demand": "#64748B",
-    "Projected Excess": "#F59E0B",
-    "Potential Stockout": "#EF4444",
+    "Projected Excess": "#C58A35",
+    "Potential Stockout": "#B94E59",
     "Below Safety Target": "#3B82F6",
-    "Balanced Inventory": "#14B8A6"
+    "Balanced Inventory": "#16847B"
 }
 
 
@@ -39,7 +40,7 @@ def show_chart(fig):
         margin=dict(l=20, r=20, t=55, b=20)
     )
 
-    st.plotly_chart(
+    render_chart(
         fig,
         use_container_width=True
     )
@@ -447,7 +448,7 @@ def show_forecast_dashboard(
             title="Historical Sales vs Future Estimates",
             color_discrete_map={
                 "Historical": "#64748B",
-                "Forecast": "#14B8A6"
+                "Forecast": "#16847B"
             }
         )
 
@@ -483,7 +484,7 @@ def show_forecast_dashboard(
             y="store_id",
             orientation="h",
             title="Top 15 Stores by Projected Excess Cost",
-            color_discrete_sequence=["#F59E0B"]
+            color_discrete_sequence=["#C58A35"]
         )
 
         show_chart(fig)
@@ -651,7 +652,7 @@ def show_forecast_dashboard(
                 title="Product Sales and Forecast",
                 color_discrete_map={
                     "Historical": "#64748B",
-                    "Forecast": "#14B8A6"
+                    "Forecast": "#16847B"
                 }
             )
 
@@ -682,7 +683,7 @@ def show_forecast_dashboard(
                 x="Days Ahead",
                 y="Estimated Stock",
                 title="Estimated Inventory Depletion",
-                color_discrete_sequence=["#14B8A6"]
+                color_discrete_sequence=["#16847B"]
             )
 
             show_chart(fig)
@@ -771,7 +772,7 @@ def show_forecast_dashboard(
                 barmode="group",
                 title="Forecast Error Comparison",
                 color_discrete_sequence=[
-                    "#14B8A6",
+                    "#16847B",
                     "#3B82F6"
                 ]
             )
@@ -800,7 +801,7 @@ def show_forecast_dashboard(
                 title="Actual vs Estimated Mean Demand",
                 color_discrete_sequence=[
                     "#64748B",
-                    "#14B8A6"
+                    "#16847B"
                 ]
             )
 
